@@ -39,14 +39,14 @@ jobs:
           CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
         run: npm run generate -- ${{ inputs.topic && format('--topic={0}', inputs.topic) || '' }}
 
-      - name: Mark topic as done
+      - name: Commit topic queue changes
         if: success()
         run: |
           if [ -n "$(git status --porcelain topics.yaml)" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add topics.yaml
-            git commit -m "chore: mark topic as done"
+            git commit -m "chore: update topic queue"
             git push
           fi
 

@@ -21,18 +21,25 @@ async function post(model: string, payload: unknown, attempts = 4): Promise<Gemi
   const url = `${GEMINI_BASE}/${model}:generateContent`;
   let last = "";
   for (let attempt = 0; attempt < attempts; attempt++) {
-    const res = await fetch(url, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "x-goog-api-key": requireEnv("GEMINI_API_KEY"),
-      },
-      body: JSON.stringify(payload),
-      signal: AbortSignal.timeout(180_000),
-    });
-    if (res.ok) return (await res.json()) as GeminiResponse;
-    last = `${res.status} ${(await res.text()).slice(0, 400)}`;
-    if (!RETRYABLE.has(res.status)) break;
+    try {
+      const res = await fetch(url, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "x-goog-api-key": requireEnv("GEMINI_API_KEY"),
+        },
+        body: JSON.stringify(payload),
+        signal: AbortSignal.timeout(120_000),
+      });
+      if (res.ok) return (await res.json()) as GeminiResponse;
+      last = `${res.status} ${(await res.text()).slice(0, 400)}`;
+      if (!RETRYABLE.has(res.status)) break;
+    } catch (err) {
+      // A timeout or socket error rejects fetch outright rather than returning a
+      // status, so it has to be caught here or it escapes the retry loop entirely.
+      last = err instanceof Error ? `${err.name}: ${err.message}` : String(err);
+    }
+    console.warn(`  [gemini] attempt ${attempt + 1} failed (${last.slice(0, 120)}), retrying`);
     await sleep(5000 * (attempt + 1));
   }
   throw new GeminiError(`${model}: ${last}`);

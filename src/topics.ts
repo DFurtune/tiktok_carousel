@@ -1,4 +1,4 @@
-import { readFileSync, writeFileSync } from "node:fs";
+import { appendFileSync, readFileSync, writeFileSync } from "node:fs";
 import YAML from "yaml";
 
 import { TOPICS_FILE } from "./config.js";
@@ -6,6 +6,35 @@ import type { Topic } from "./types.js";
 
 export function loadTopics(): Topic[] {
   return YAML.parse(readFileSync(TOPICS_FILE, "utf8")) as Topic[];
+}
+
+export function countPending(): number {
+  return loadTopics().filter((t) => t.status === "pending").length;
+}
+
+/**
+ * Appends raw YAML text instead of re-serialising the parsed document, so the header
+ * comments explaining each field survive every top-up.
+ */
+export function appendTopics(topics: Topic[]): void {
+  if (topics.length === 0) return;
+  const block = topics
+    .map((t) =>
+      [
+        `- id: ${t.id}`,
+        `  title: ${quote(t.title)}`,
+        `  angle: ${quote(t.angle)}`,
+        `  era: ${quote(t.era)}`,
+        `  style: ${quote(t.style)}`,
+        `  status: pending`,
+      ].join("\n"),
+    )
+    .join("\n\n");
+  appendFileSync(TOPICS_FILE, `\n${block}\n`, "utf8");
+}
+
+function quote(value: string): string {
+  return JSON.stringify(value);
 }
 
 export function pickTopic(explicitId?: string): Topic {

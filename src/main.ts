@@ -2,12 +2,13 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { parseArgs } from "node:util";
 
-import { BUILD_DIR } from "./config.js";
+import { BUILD_DIR, REFILL_THRESHOLD } from "./config.js";
 import { composeSlides } from "./compose.js";
 import { generateBackgrounds } from "./images.js";
-import { publish } from "./publish.js";
+import { publish, sendMessage } from "./publish.js";
+import { proposeTopics } from "./refill.js";
 import { writeScript } from "./script.js";
-import { pickTopic, setStatus } from "./topics.js";
+import { appendTopics, countPending, loadTopics, pickTopic, setStatus } from "./topics.js";
 
 const { values } = parseArgs({
   options: {
@@ -19,7 +20,34 @@ const { values } = parseArgs({
 
 const dryRun = values["dry-run"] ?? false;
 
+/**
+ * Tops the queue up before picking, so an empty queue heals inside the same run
+ * instead of failing the job and firing a false alarm every morning.
+ */
+async function refillIfLow(): Promise<void> {
+  if (values.topic || countPending() >= REFILL_THRESHOLD) return;
+
+  console.log("\n[0/3] topic queue");
+  const fresh = await proposeTopics(loadTopics());
+  if (fresh.length === 0) {
+    console.warn("  model proposed nothing new, queue unchanged");
+    return;
+  }
+
+  appendTopics(fresh);
+  const list = fresh.map((t) => `• ${t.title} — ${t.era}`).join("\n");
+  console.log(`  appended ${fresh.length} topics to topics.yaml:\n${list}`);
+  if (!dryRun) {
+    await sendMessage(
+      `🗂 Долито ${fresh.length} нових тем у чергу:\n\n${list}\n\n` +
+        `Якщо якась не підходить — видали її рядок у topics.yaml до того, як вона вийде в ефір.`,
+    );
+  }
+}
+
 async function run(): Promise<void> {
+  await refillIfLow();
+
   const topic = pickTopic(values.topic);
   const day = new Date().toISOString().slice(0, 10);
   const outDir = path.join(BUILD_DIR, `${day}__${topic.id}`);
