@@ -1,0 +1,31 @@
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+export const PROMPTS_DIR = path.join(ROOT, "prompts");
+export const BUILD_DIR = path.join(ROOT, "build");
+export const FONTS_DIR = path.join(ROOT, "assets", "fonts");
+export const TOPICS_FILE = path.join(ROOT, "topics.yaml");
+
+// Model names live here because Google renames them more often than the rest of this code changes.
+export const TEXT_MODEL = process.env.TEXT_MODEL ?? "gemini-flash-latest";
+export const IMAGE_MODEL = process.env.IMAGE_MODEL ?? "gemini-2.5-flash-image";
+export const GEMINI_BASE = "https://generativelanguage.googleapis.com/v1beta/models";
+
+export const SLIDE_WIDTH = 1080;
+export const SLIDE_HEIGHT = 1920;
+export const MIN_SLIDES = 7;
+export const MAX_SLIDES = 9;
+
+export const IMAGE_PROMPT_SUFFIX =
+  "cinematic documentary still, vertical composition, no text, no watermark, no logos";
+
+export function requireEnv(name: string): string {
+  const value = process.env[name];
+  if (!value) throw new Error(`Missing required secret: ${name}`);
+  return value;
+}
+
+export function hasEnv(name: string): boolean {
+  return Boolean(process.env[name]);
+}

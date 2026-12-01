@@ -1,0 +1,43 @@
+import { readFileSync, writeFileSync } from "node:fs";
+import YAML from "yaml";
+
+import { TOPICS_FILE } from "./config.js";
+import type { Topic } from "./types.js";
+
+export function loadTopics(): Topic[] {
+  return YAML.parse(readFileSync(TOPICS_FILE, "utf8")) as Topic[];
+}
+
+export function pickTopic(explicitId?: string): Topic {
+  const topics = loadTopics();
+  if (explicitId) {
+    const found = topics.find((t) => t.id === explicitId);
+    if (!found) throw new Error(`Unknown topic id: ${explicitId}`);
+    return found;
+  }
+  const next = topics.find((t) => t.status === "pending");
+  if (!next) throw new Error("No pending topics left in topics.yaml");
+  return next;
+}
+
+/**
+ * Rewrites only the status line of one topic instead of re-serialising the file,
+ * so comments and formatting in topics.yaml survive.
+ */
+export function setStatus(id: string, status: Topic["status"]): void {
+  const lines = readFileSync(TOPICS_FILE, "utf8").split("\n");
+  let inTopic = false;
+  let changed = false;
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i] ?? "";
+    if (/^\s*-\s+id:\s*/.test(line)) {
+      inTopic = line.replace(/^\s*-\s+id:\s*/, "").trim() === id;
+    } else if (inTopic && /^\s*status:\s*/.test(line)) {
+      lines[i] = line.replace(/status:\s*\S+/, `status: ${status}`);
+      changed = true;
+      break;
+    }
+  }
+  if (!changed) throw new Error(`Could not find status field for topic: ${id}`);
+  writeFileSync(TOPICS_FILE, lines.join("\n"), "utf8");
+}

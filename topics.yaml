@@ -1,0 +1,37 @@
+# Черга тем. Пайплайн бере перший запис зі status: pending.
+# angle — кут подачі, era — час і місце, style — візуальний суфікс для всіх картинок історії.
+
+- id: yamaguchi
+  title: Цутому Ямагучі
+  angle: людина, яка пережила обидва атомні бомбардування і прожила ще 65 років
+  era: Японія, серпень 1945
+  style: muted desaturated 1940s archival photograph, grainy 35mm film, soft overcast light
+  status: pending
+
+- id: lake-nyos
+  title: Озеро Ніос
+  angle: лімнологічна катастрофа 1986 року, коли озеро за одну ніч задушило 1746 людей
+  era: Камерун, серпень 1986
+  style: humid tropical dusk, desaturated documentary photograph, heavy mist, 1980s film grain
+  status: pending
+
+- id: franklin
+  title: Експедиція Франкліна
+  angle: зникнення кораблів Erebus і Terror та 129 людей в Арктиці
+  era: Канадська Арктика, 1845-1848
+  style: bleak arctic twilight, muted blue-grey palette, painterly 19th century documentary realism
+  status: pending
+
+- id: dyatlov
+  title: Перевал Дятлова
+  angle: дев'ятеро туристів, які вночі розрізали намет зсередини і пішли в мороз
+  era: Північний Урал, лютий 1959
+  style: harsh winter night, monochrome archival photograph, snow grain, cold moonlight
+  status: pending
+
+- id: hisashi-ouchi
+  title: Аварія в Токаймурі
+  angle: критичність на ядерному об'єкті і 83 дні, які за нею настали
+  era: Японія, вересень 1999
+  style: sterile institutional interiors, cold fluorescent light, desaturated late-1990s photograph
+  status: pending
