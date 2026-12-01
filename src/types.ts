@@ -20,14 +20,3 @@ export interface Script {
   hashtags: string[];
 }
 
-export interface Verdict {
-  n: number;
-  status: "confirmed" | "unconfirmed" | "false";
-  note: string;
-  source: string;
-}
-
-export interface FactcheckResult {
-  verdicts: Verdict[];
-  summary: string;
-}

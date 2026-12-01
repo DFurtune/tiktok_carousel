@@ -70,29 +70,6 @@ export async function generateJson<T>(
   return JSON.parse(firstText(data)) as T;
 }
 
-/**
- * Generation with Google Search grounding. responseSchema is deliberately absent:
- * Gemini rejects structured output combined with tools, so the JSON is parsed loosely.
- */
-export async function generateGrounded(model: string, prompt: string): Promise<string> {
-  const data = await post(model, {
-    contents: [{ role: "user", parts: [{ text: prompt }] }],
-    tools: [{ google_search: {} }],
-    generationConfig: { temperature: 0 },
-  });
-  return firstText(data);
-}
-
-/** Parses JSON even when the model wrapped it in a ```json fence. */
-export function parseLooseJson<T>(text: string): T {
-  const start = text.indexOf("{");
-  const end = text.lastIndexOf("}");
-  if (start === -1 || end === -1) {
-    throw new GeminiError(`no JSON object in response: ${text.slice(0, 300)}`);
-  }
-  return JSON.parse(text.slice(start, end + 1)) as T;
-}
-
 export async function generateImage(model: string, prompt: string): Promise<Buffer> {
   const base = {
     contents: [{ role: "user", parts: [{ text: prompt }] }],

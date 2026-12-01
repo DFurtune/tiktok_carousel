@@ -10,6 +10,8 @@ export const TOPICS_FILE = path.join(ROOT, "topics.yaml");
 // Model names live here because Google renames them more often than the rest of this code changes.
 export const TEXT_MODEL = process.env.TEXT_MODEL ?? "gemini-flash-latest";
 export const IMAGE_MODEL = process.env.IMAGE_MODEL ?? "gemini-2.5-flash-image";
+// Gemini image models are billing-only (free tier reports limit: 0), so FLUX leads.
+export const IMAGE_PROVIDER = process.env.IMAGE_PROVIDER ?? "cloudflare";
 export const GEMINI_BASE = "https://generativelanguage.googleapis.com/v1beta/models";
 
 export const SLIDE_WIDTH = 1080;
@@ -17,8 +19,11 @@ export const SLIDE_HEIGHT = 1920;
 export const MIN_SLIDES = 7;
 export const MAX_SLIDES = 9;
 
+// "period-accurate" and "no modern objects" are load-bearing: without them the image model
+// happily drops a glass office tower and a computer monitor into a 1945 scene.
 export const IMAGE_PROMPT_SUFFIX =
-  "cinematic documentary still, vertical composition, no text, no watermark, no logos";
+  "cinematic documentary still, vertical composition, period-accurate, " +
+  "no modern objects, no text, no watermark, no logos";
 
 export function requireEnv(name: string): string {
   const value = process.env[name];

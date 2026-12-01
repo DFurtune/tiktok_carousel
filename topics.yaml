@@ -1,37 +1,41 @@
 # Черга тем. Пайплайн бере перший запис зі status: pending.
-# angle — кут подачі, era — час і місце, style — візуальний суфікс для всіх картинок історії.
+#
+# title  — українською, іде в заголовок повідомлення в Telegram
+# angle  — англійською, кут подачі для сценариста
+# era    — англійською, час і місце; дублюється в кожен промпт картинки, щоб утримати епоху
+# style  — англійською, візуальний суфікс, спільний для всіх слайдів цієї історії
 
 - id: yamaguchi
   title: Цутому Ямагучі
-  angle: людина, яка пережила обидва атомні бомбардування і прожила ще 65 років
-  era: Японія, серпень 1945
+  angle: the man who survived both atomic bombings and lived another 65 years
+  era: Japan, August 1945
   style: muted desaturated 1940s archival photograph, grainy 35mm film, soft overcast light
-  status: pending
+  status: done
 
 - id: lake-nyos
   title: Озеро Ніос
-  angle: лімнологічна катастрофа 1986 року, коли озеро за одну ніч задушило 1746 людей
-  era: Камерун, серпень 1986
+  angle: the 1986 limnic eruption that suffocated 1746 people in a single night
+  era: Cameroon, August 1986
   style: humid tropical dusk, desaturated documentary photograph, heavy mist, 1980s film grain
   status: pending
 
 - id: franklin
   title: Експедиція Франкліна
-  angle: зникнення кораблів Erebus і Terror та 129 людей в Арктиці
-  era: Канадська Арктика, 1845-1848
+  angle: the disappearance of HMS Erebus and HMS Terror and their 129 men in the Arctic
+  era: Canadian Arctic, 1845 to 1848
   style: bleak arctic twilight, muted blue-grey palette, painterly 19th century documentary realism
   status: pending
 
 - id: dyatlov
   title: Перевал Дятлова
-  angle: дев'ятеро туристів, які вночі розрізали намет зсередини і пішли в мороз
-  era: Північний Урал, лютий 1959
+  angle: nine hikers who cut their tent open from the inside and walked into the freezing night
+  era: Northern Urals, February 1959
   style: harsh winter night, monochrome archival photograph, snow grain, cold moonlight
   status: pending
 
-- id: hisashi-ouchi
+- id: tokaimura
   title: Аварія в Токаймурі
-  angle: критичність на ядерному об'єкті і 83 дні, які за нею настали
-  era: Японія, вересень 1999
+  angle: a criticality accident at a nuclear fuel facility and the 83 days that followed
+  era: Japan, September 1999
   style: sterile institutional interiors, cold fluorescent light, desaturated late-1990s photograph
   status: pending

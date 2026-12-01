@@ -7,7 +7,7 @@
     "node": ">=20"
   },
   "scripts": {
-    "generate": "tsx src/main.ts",
+    "generate": "tsx --env-file-if-exists=.env src/main.ts",
     "preview": "tsx src/preview.ts",
     "typecheck": "tsc --noEmit"
   },
