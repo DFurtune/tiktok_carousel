@@ -24,7 +24,16 @@
   angle: the disappearance of HMS Erebus and HMS Terror and their 129 men in the Arctic
   era: Canadian Arctic, 1845 to 1848
   style: bleak arctic twilight, muted blue-grey palette, painterly 19th century documentary realism
-  status: pending
+  status: done
+
+# Опубліковано вручну до появи пайплайна. Запис існує лише для того, щоб автодолив
+# не запропонував цю тему повторно — він бачить усі теми, незалежно від статусу.
+- id: nutty-putty-cave
+  title: 27 годин у пастці печери
+  angle: a caver wedged head-down in a narrow passage and the rescue that ran out of time
+  era: Utah, USA, November 2009
+  style: claustrophobic underground darkness, harsh headlamp beams on wet limestone, cold damp rock, high contrast
+  status: done
 
 - id: dyatlov
   title: Перевал Дятлова
