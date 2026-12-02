@@ -65,6 +65,22 @@ disasters within a month.
 Editorial veto stays with the operator: a topic does not air until the next day at the
 earliest, so an unwanted line can be deleted from `topics.yaml` after the Telegram notice.
 
+## Quotas
+
+| Service | Free allowance | One run costs | Resets |
+|---|---|---|---|
+| Cloudflare Workers AI | 10,000 neurons/day | ~770 (8 images at 8 steps) | UTC midnight |
+| Gemini text | per-minute and per-day request limits | 1–2 requests | rolling |
+
+A normal day uses under 10% of the Cloudflare allowance. It only runs out during heavy
+testing, when several full generations are triggered back to back. When that happens the run
+aborts immediately with an explicit message instead of retrying — the daily cap does not come
+back mid-run. The topic stays `pending`, so the next scheduled run picks it up unchanged.
+
+Gemini image models are **not** usable here: they report `limit: 0` on the free tier, meaning
+billing-only. They stay reachable behind `IMAGE_PROVIDER=gemini` for a paid project, and are
+deliberately not an automatic fallback — without billing they only add doomed retries.
+
 ## Why it is built this way
 
 **Slides are sent as documents, not photos.** `sendPhoto` re-encodes to lossy JPEG and

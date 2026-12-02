@@ -15,6 +15,9 @@ import type { Script, Topic } from "./types.js";
 
 const CONCURRENCY = 3;
 
+/** The daily neuron allowance does not come back within a run, so there is nothing to retry. */
+export class QuotaExhaustedError extends Error {}
+
 export function buildPrompt(topic: Topic, imagePrompt: string): string {
   // topic.era is repeated here on purpose — the style suffix alone does not anchor the period.
   return [
@@ -38,20 +41,32 @@ export async function generateBackgrounds(
 
   const results: string[] = new Array(jobs.length);
   let cursor = 0;
+  // Shared across workers: once the daily allowance is gone, the remaining slides
+  // cannot succeed either, so the other workers stop instead of grinding through them.
+  let exhausted: QuotaExhaustedError | null = null;
 
   async function worker(): Promise<void> {
-    while (cursor < jobs.length) {
+    while (cursor < jobs.length && !exhausted) {
       const index = cursor++;
       const job = jobs[index];
       if (!job) return;
-      const buffer = await fetchImage(buildPrompt(topic, job.slide.image_prompt));
-      writeFileSync(job.file, buffer);
-      results[index] = job.file;
-      console.log(`  [img] slide ${job.slide.n} -> ${path.basename(job.file)}`);
+      try {
+        const buffer = await fetchImage(buildPrompt(topic, job.slide.image_prompt));
+        writeFileSync(job.file, buffer);
+        results[index] = job.file;
+        console.log(`  [img] slide ${job.slide.n} -> ${path.basename(job.file)}`);
+      } catch (err) {
+        if (err instanceof QuotaExhaustedError) {
+          exhausted = err;
+          return;
+        }
+        throw err;
+      }
     }
   }
 
   await Promise.all(Array.from({ length: CONCURRENCY }, worker));
+  if (exhausted) throw exhausted;
   return results;
 }
 
@@ -70,6 +85,7 @@ async function fetchImage(prompt: string): Promise<Buffer> {
     try {
       return await provider(prompt);
     } catch (err) {
+      if (err instanceof QuotaExhaustedError) throw err;
       last = err;
       console.warn(`  [img] ${provider.label} failed: ${String(err).slice(0, 160)}`);
     }
@@ -98,7 +114,14 @@ const cloudflareImage: Provider = Object.assign(
       },
     );
     if (!res.ok) {
-      throw new Error(`Cloudflare AI ${res.status}: ${(await res.text()).slice(0, 300)}`);
+      const body = await res.text();
+      if (body.includes("daily free allocation")) {
+        throw new QuotaExhaustedError(
+          "Cloudflare Workers AI: daily free allocation of 10,000 neurons is used up. " +
+            "It resets at UTC midnight; one normal run costs about 770.",
+        );
+      }
+      throw new Error(`Cloudflare AI ${res.status}: ${body.slice(0, 300)}`);
     }
     const data = (await res.json()) as { result?: { image?: string } };
     if (!data.result?.image) throw new Error("Cloudflare AI returned no image");
@@ -114,6 +137,8 @@ const geminiImage: Provider = Object.assign(
   (prompt: string): Promise<Buffer> => generateImage(IMAGE_MODEL, prompt),
   {
     label: `Gemini ${IMAGE_MODEL}`,
-    available: () => hasEnv("GEMINI_API_KEY"),
+    // Opt-in only. Gemini image models report `limit: 0` without billing, so leaving this
+    // as an automatic fallback just adds four doomed retries to every failed image.
+    available: () => IMAGE_PROVIDER === "gemini" && hasEnv("GEMINI_API_KEY"),
   },
 );
