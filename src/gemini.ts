@@ -19,6 +19,9 @@ interface GeminiResponse {
 
 async function post(model: string, payload: unknown, attempts = 4): Promise<GeminiResponse> {
   const url = `${GEMINI_BASE}/${model}:generateContent`;
+  // Read outside the loop: a missing key is a config error, not a transient one,
+  // and retrying it four times only buries the real cause under backoff delays.
+  const apiKey = requireEnv("GEMINI_API_KEY");
   let last = "";
   for (let attempt = 0; attempt < attempts; attempt++) {
     try {
@@ -26,7 +29,7 @@ async function post(model: string, payload: unknown, attempts = 4): Promise<Gemi
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          "x-goog-api-key": requireEnv("GEMINI_API_KEY"),
+          "x-goog-api-key": apiKey,
         },
         body: JSON.stringify(payload),
         signal: AbortSignal.timeout(120_000),

@@ -20,6 +20,21 @@ const { values } = parseArgs({
 
 const dryRun = values["dry-run"] ?? false;
 
+/** Reports every missing secret at once — otherwise CI surfaces them one run at a time. */
+function assertSecrets(): void {
+  const required = ["GEMINI_API_KEY", "CF_ACCOUNT_ID", "CF_API_TOKEN"];
+  if (!dryRun) required.push("TG_BOT_TOKEN", "TG_CHAT_ID");
+
+  const missing = required.filter((name) => !process.env[name]);
+  if (missing.length > 0) {
+    throw new Error(
+      `Missing secrets: ${missing.join(", ")}\n` +
+        "Locally they go in .env; in CI add them under " +
+        "Settings → Secrets and variables → Actions.",
+    );
+  }
+}
+
 /**
  * Tops the queue up before picking, so an empty queue heals inside the same run
  * instead of failing the job and firing a false alarm every morning.
@@ -46,6 +61,7 @@ async function refillIfLow(): Promise<void> {
 }
 
 async function run(): Promise<void> {
+  assertSecrets();
   await refillIfLow();
 
   const topic = pickTopic(values.topic);
