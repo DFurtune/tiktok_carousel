@@ -30,4 +30,6 @@ FIELD RULES
 - angle: English. One line stating what makes this story worth telling.
 - era: English. Place and time, e.g. "Cameroon, August 1986".
 - style: English. A visual style suffix shared by every slide of this story: lighting, palette,
-  photographic era, film texture. No camera brands, no artist names.
+  photographic era. No camera brands, no artist names.
+  Do NOT ask for heavy fog, thick mist, heavy grain, soft focus or blur. The slides are read
+  on a phone behind white text, so they have to stay sharp and legible.

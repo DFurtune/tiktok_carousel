@@ -1,7 +1,15 @@
 import { writeFileSync } from "node:fs";
 import path from "node:path";
 
-import { IMAGE_MODEL, IMAGE_PROMPT_SUFFIX, IMAGE_PROVIDER, hasEnv, requireEnv } from "./config.js";
+import {
+  FLUX_STEPS,
+  IMAGE_MODEL,
+  IMAGE_PROMPT_PREFIX,
+  IMAGE_PROMPT_SUFFIX,
+  IMAGE_PROVIDER,
+  hasEnv,
+  requireEnv,
+} from "./config.js";
 import { generateImage } from "./gemini.js";
 import type { Script, Topic } from "./types.js";
 
@@ -9,7 +17,13 @@ const CONCURRENCY = 3;
 
 export function buildPrompt(topic: Topic, imagePrompt: string): string {
   // topic.era is repeated here on purpose — the style suffix alone does not anchor the period.
-  return [imagePrompt, topic.era, topic.style, IMAGE_PROMPT_SUFFIX].join(", ");
+  return [
+    IMAGE_PROMPT_PREFIX,
+    `Scene: ${imagePrompt}.`,
+    `Setting: ${topic.era}.`,
+    `Visual style: ${topic.style}.`,
+    IMAGE_PROMPT_SUFFIX,
+  ].join(" ");
 }
 
 export async function generateBackgrounds(
@@ -79,7 +93,7 @@ const cloudflareImage: Provider = Object.assign(
           Authorization: `Bearer ${requireEnv("CF_API_TOKEN")}`,
           "Content-Type": "application/json",
         },
-        body: JSON.stringify({ prompt, steps: 4 }),
+        body: JSON.stringify({ prompt, steps: FLUX_STEPS }),
         signal: AbortSignal.timeout(120_000),
       },
     );

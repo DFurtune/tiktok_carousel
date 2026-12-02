@@ -17,6 +17,5 @@ export interface Script {
   hook: string;
   slides: Slide[];
   caption: string;
-  hashtags: string[];
 }
 

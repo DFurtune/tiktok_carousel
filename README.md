@@ -1,93 +1,109 @@
 # tiktok_carousel
 
-Генератор документальних каруселей для українського TikTok-каналу. Щодня бере наступну тему
-з `topics.yaml`, пише сценарій, перевіряє факти, малює фони, збирає слайди і надсилає готовий
-комплект у приватний Telegram-канал. Публікація в TikTok — вручну, бо Content Posting API
-замикає непроаудитовані застосунки на приватну видимість.
+Generates documentary carousels for a Ukrainian-language TikTok channel. Every day it takes
+the next topic from `topics.yaml`, writes the script, generates the backgrounds, composes the
+slides and delivers the finished set to a private Telegram channel. Posting to TikTok is
+manual — the Content Posting API locks unaudited clients to private visibility.
 
-## Як це працює
+## How it works
 
 ```
 topics.yaml → script (Gemini) → backgrounds (Cloudflare FLUX) → slides (canvas) → Telegram
 ```
 
-Кожен запуск складає `build/<дата>__<topic-id>/` зі слайдами `01.png…09.png`,
-`caption.txt` і `script.json`.
+Each run writes `build/<date>__<topic-id>/` containing `01.png…09.png`, `caption.txt`
+and `script.json`.
 
-## Секрети
+## Secrets
 
-| Змінна | Обовʼязкова | Де взяти |
+| Variable | Required | Where to get it |
 |---|---|---|
-| `GEMINI_API_KEY` | так | aistudio.google.com |
-| `TG_BOT_TOKEN` | так | @BotFather |
-| `TG_CHAT_ID` | так | `getUpdates` після повідомлення в каналі, вигляду `-100…` |
-| `CF_ACCOUNT_ID` | так | Cloudflare dashboard → Compute (Workers) → Account details |
-| `CF_API_TOKEN` | так | Cloudflare → API tokens → шаблон `Workers AI` |
+| `GEMINI_API_KEY` | yes | aistudio.google.com |
+| `TG_BOT_TOKEN` | yes | @BotFather |
+| `TG_CHAT_ID` | yes | `getUpdates` after posting in the channel, looks like `-100…` |
+| `CF_ACCOUNT_ID` | yes | Cloudflare dashboard → Compute (Workers) → Account details |
+| `CF_API_TOKEN` | yes | Cloudflare → API tokens → `Workers AI` template |
 
-Картинки генерує Cloudflare FLUX, а не Gemini: усі image-моделі Gemini віддають
-`limit: 0` на free tier, тобто доступні лише з увімкненим біллінгом. Gemini лишився
-тільки на текст. `IMAGE_PROVIDER=gemini` перемикає порядок, якщо колись буде платний проєкт.
+Locally they live in `.env`; in CI they are repository secrets.
 
-## Локальний запуск
+## Running locally
 
 ```bash
 nvm use            # Node 22
 npm install
 
-npm run preview                      # верстка на синтетичних фонах, без API
-npm run generate -- --dry-run        # повний цикл без відправки в Telegram
-npm run generate -- --topic=franklin # конкретна тема
-npm run generate                     # бойовий запуск
+npm run preview                      # layout on synthetic backgrounds, no API calls
+npm run generate -- --dry-run        # full cycle without sending to Telegram
+npm run generate -- --topic=franklin # a specific topic
+npm run generate                     # live run
 ```
 
-Якщо `script.json` для сьогоднішньої теми вже є, він перевикористовується — запуск після
-падіння на картинках не витрачає квоту Gemini вдруге. `--force` перегенеровує сценарій.
+If `script.json` already exists for today's topic it is reused, so a rerun after a failure
+does not spend Gemini quota twice. `--force` regenerates it.
 
-## Теми
+## Topics
 
-`topics.yaml` — черга. Пайплайн бере перший запис зі `status: pending` і після успішної
-відправки перемикає його на `done`.
+`topics.yaml` is the queue. The pipeline takes the first entry with `status: pending` and
+flips it to `done` after a successful delivery.
 
-`title` — українською, іде в заголовок повідомлення. `angle`, `era` і `style` — англійською,
-бо потрапляють у промпти, а FLUX розуміє переважно англійську. `style` тримає слайди однієї
-історії в спільній візуальній мові, `era` дублюється в кожен промпт і утримує епоху.
+`title` is Ukrainian and goes into the Telegram header. `angle`, `era` and `style` are English
+because they end up inside image prompts and FLUX mostly understands English. `style` keeps
+all slides of one story in a shared visual language; `era` is repeated into every image prompt
+to hold the period.
 
-### Автодолив черги
+### Queue auto-refill
 
-Коли `pending` падає нижче трьох, пайплайн перед роботою просить Gemini запропонувати ще
-пʼять тем, дописує їх у `topics.yaml` і надсилає список у Telegram. Черга ніколи не порожніє,
-тому джоба не падає з фальшивою помилкою щоранку.
+When fewer than three topics are pending, the pipeline asks Gemini for five more before doing
+anything else, appends them to `topics.yaml` and sends the list to Telegram. The queue never
+empties, so the job does not fail with a false alarm every morning.
 
-Дедуплікація механічна: у промпт іде список усіх наявних тем, а збіги за slug відсіюються
-вже в коді. Від тематичного дрейфу це не рятує, тому `prompts/topics.txt` містить перелік
-напрямків з обмеженням «не більше двох тем на напрямок» — інакше черга за місяць
-перетворюється на суцільні катастрофи.
+Deduplication is mechanical: the prompt receives every existing topic, and slug collisions are
+filtered in code. That does not prevent thematic drift, so `prompts/topics.txt` lists eight
+directions with a cap of two topics per direction — otherwise the queue turns into nothing but
+disasters within a month.
 
-Редакторське вето за тобою: тема виходить в ефір не раніше наступного дня, тож небажаний
-рядок завжди можна видалити з `topics.yaml` після повідомлення в Telegram.
+Editorial veto stays with the operator: a topic does not air until the next day at the
+earliest, so an unwanted line can be deleted from `topics.yaml` after the Telegram notice.
 
-## Чому саме так
+## Why it is built this way
 
-**Слайди йдуть документами, а не фото.** `sendPhoto` перестискає зображення з втратами і
-ріже роздільність — текст на слайді помітно деградує.
+**Slides are sent as documents, not photos.** `sendPhoto` re-encodes to lossy JPEG and
+downscales, which visibly degrades the text baked into the slide.
 
-**У промптах картинок заборонено називати реальних людей.** Генератори блокують або
-спотворюють впізнаваних осіб, тож герої описуються узагальнено: вік, одяг, оточення, епоха.
+**Image prompts never name a real person.** Generators either block or distort recognizable
+individuals, so subjects are described generically: age, clothing, surroundings, era.
 
-**`period-accurate` і `no modern objects` у суфіксі промпту.** Без них FLUX ставить скляний
-хмарочос і монітор у сцену 1945 року.
+**`period-accurate` and `no modern objects` in the prompt suffix.** Without them FLUX drops a
+glass office tower and a computer monitor into a 1945 scene.
 
-**Факт-чеку немає свідомо.** Контент розважальний і не претендує на точну історичність;
-гейт прибрали, щоб не витрачати на нього квоту Gemini.
+**3:4, not 9:16.** TikTok letterboxes a 3:4 photo, so its own chrome falls outside the image
+rather than on top of the text.
 
-**Шрифти лежать у репо.** Інакше локальний рендер і CI підхоплюють різні системні шрифти,
-і верстка розʼїжджається непомітно.
+**FLUX runs at 8 diffusion steps, not the default 4.** Four steps produce visibly soft images
+with no focal subject. Eight cost roughly 100 neurons each, which still leaves about 100 free
+images a day — plenty for eight slides.
 
-**Модель запінена, не `-latest`.** Аліаси `gemini-*-latest` тягнуть на себе весь трафік
-платформи і віддавали 503 та зависання, тоді як пінована версія відповідала миттєво.
+**The image prompt is written as a brief to a photographer.** `Photorealistic cinematic
+documentary photograph… Scene: … Setting: … Visual style: …` pulls FLUX out of abstract mood
+and into a concrete scene far more reliably than a comma-separated list of adjectives.
 
-**Ретраї ловлять і винятки, не лише коди відповіді.** Таймаут `fetch` кидає `TimeoutError`
-повз перевірку `res.status` — без `try` навколо запиту він виносив увесь прогін з першої спроби.
+**Emphasis via `*asterisks*`.** The model marks one to three key words per slide and the
+renderer draws them in red. Without it the text reads as a flat grey wall.
 
-**Безпечні зони в `compose.ts`.** TikTok малює свій інтерфейс поверх фото: нік і підпис знизу,
-кнопки справа. Текст тримається від них на відстані.
+**Topics must not ask for fog or grain.** `heavy mist` and `film grain` in `style` are an
+order for softness that nothing downstream can undo.
+
+**Fonts are committed to the repo.** Otherwise local and CI renders pick up different system
+faces and the layout drifts unnoticed.
+
+**The text model is pinned, not `-latest`.** The `gemini-*-latest` aliases carry the whole
+platform's traffic and were returning 503 and hanging requests, while a pinned version
+answered instantly.
+
+**Retries catch exceptions, not just status codes.** A `fetch` timeout throws `TimeoutError`
+past the `res.status` check — without a `try` around the request it killed the whole run on
+the first attempt.
+
+**`.npmrc` pins the public registry.** The global npm config on the author's machine points at
+an internal corporate proxy, which baked unreachable URLs into `package-lock.json` and made CI
+fail with `ETIMEDOUT` while everything worked locally.

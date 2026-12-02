@@ -56,11 +56,10 @@ export async function publish(
   day: string,
   title: string,
   caption: string,
-  hashtags: string[],
   slides: string[],
 ): Promise<void> {
   await sendMessage(`📌 ${day} — ${title}\n${slides.length} слайдів`);
   await sendSlides(slides);
   // Caption last so it sits at the bottom of the channel, ready to copy on a phone.
-  await sendMessage(`${caption}\n\n${hashtags.join(" ")}`);
+  await sendMessage(caption);
 }

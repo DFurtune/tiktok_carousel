@@ -7,7 +7,7 @@ import type { Script, Topic } from "./types.js";
 
 const SCHEMA = {
   type: "OBJECT",
-  required: ["hook", "slides", "caption", "hashtags"],
+  required: ["hook", "slides", "caption"],
   properties: {
     hook: { type: "STRING" },
     slides: {
@@ -23,7 +23,6 @@ const SCHEMA = {
       },
     },
     caption: { type: "STRING" },
-    hashtags: { type: "ARRAY", items: { type: "STRING" } },
   },
 };
 
@@ -66,10 +65,8 @@ function normalise(script: Script): Script {
   return {
     hook: collapse(script.hook),
     slides,
-    caption: collapse(script.caption),
-    hashtags: script.hashtags
-      .map((h) => (h.startsWith("#") ? h : `#${h}`))
-      .filter((h) => h.length > 1),
+    // Emphasis markers are a rendering instruction; the Telegram caption is plain text.
+    caption: collapse(script.caption).replace(/\*/g, ""),
   };
 }
 

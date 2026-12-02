@@ -9,7 +9,7 @@ TASK
 Write a carousel script of {minSlides} to {maxSlides} slides.
 
 LANGUAGE
-All reader-facing text (hook, slide text, caption, hashtags) MUST be in Ukrainian.
+All reader-facing text (hook, slide text, caption) MUST be in Ukrainian.
 Only the image_prompt field is written in English.
 Use literary Ukrainian. No russianisms, no calques from Russian.
 
@@ -22,18 +22,32 @@ SLIDE TEXT RULES
 - Invent nothing. If you are not certain of a date, number or name, leave it out rather than guess.
 - Do not mention sources in the slide text.
 
+EMPHASIS MARKERS
+Wrap one to three words per slide in asterisks, like *це*. Those words are rendered in red.
+- Mark the single most load-bearing element of the line: a number, a date, a place,
+  or the verb the sentence turns on.
+- Never mark a whole clause or more than three words in a row. The emphasis has to be a spike,
+  not a highlight over half the sentence.
+- Mark something on every slide, including the hook.
+
 IMAGE PROMPT RULES (image_prompt field, English)
 - 15 to 30 words describing one concrete visual scene.
+- Name a specific focal subject and what it is doing: an object, a structure, a person's hands,
+  a vehicle, a room. "Smoke over a ruined city" is a mood; "a bicycle twisted against a
+  collapsed brick wall, ash in the air" is a photograph. Write the second kind.
+- State the framing: close-up, waist-level shot, wide shot from across the street.
 - NEVER name a real person or reference a recognizable individual. Describe them generically instead:
   age, gender, clothing, surroundings, era.
   Example: instead of "Tsutomu Yamaguchi" write "a Japanese man in his late twenties, burn bandages, ruined city".
 - Never ask for text, lettering, signage, numbers or captions inside the image.
+- Avoid focal subjects that would realistically carry writing: labelled tins, newspapers,
+  signposts, book covers, charts, instrument dials. The image model renders garbled fake
+  words on them regardless of instructions. Choose an unlabelled subject instead.
 - Prefer a scene or an environment over a tight portrait where the story allows it.
 - Do not describe the visual style. The pipeline appends a shared style suffix automatically.
 
 CAPTION RULES (caption field, Ukrainian)
 - 2 to 4 sentences summarising the story without spoiling the final slide.
-- No hashtags inside the caption; they go in their own field.
-
-HASHTAG RULES (hashtags field)
-- 5 to 8 tags, Ukrainian or international, relevant to the topic. Each starts with #.
+- Same restrained register as the slides: no hype, no "змінили історію людства",
+  no "на межі людських можливостей", no rhetorical questions.
+- No hashtags, no emoji, no call to action.

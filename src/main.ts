@@ -88,14 +88,13 @@ async function run(): Promise<void> {
   const backgrounds = await generateBackgrounds(topic, script, outDir);
   const slides = await composeSlides(script, backgrounds, outDir);
 
-  const caption = `${script.caption}\n\n${script.hashtags.join(" ")}`;
-  writeFileSync(path.join(outDir, "caption.txt"), caption, "utf8");
+  writeFileSync(path.join(outDir, "caption.txt"), script.caption, "utf8");
 
   console.log("\n[3/3] publish");
   if (dryRun) {
     console.log(`  skipped, slides are in ${outDir}`);
   } else {
-    await publish(day, topic.title, script.caption, script.hashtags, slides);
+    await publish(day, topic.title, script.caption, slides);
     setStatus(topic.id, "done");
     console.log("  sent to Telegram");
   }

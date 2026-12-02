@@ -4,19 +4,23 @@ import path from "node:path";
 import { GlobalFonts, createCanvas, loadImage } from "@napi-rs/canvas";
 import type { SKRSContext2D } from "@napi-rs/canvas";
 
-import { FONTS_DIR, SLIDE_HEIGHT, SLIDE_WIDTH } from "./config.js";
+import { ACCENT, FONTS_DIR, SLIDE_HEIGHT, SLIDE_WIDTH } from "./config.js";
 import type { Script } from "./types.js";
 
 const BOLD = "MontserratBold";
 const SEMI = "MontserratSemi";
 
-const SIDE_PADDING = 96;
-const LINE_HEIGHT = 1.32;
+const SIDE_PADDING = 88;
+const BOTTOM_PADDING = 128;
+const LINE_HEIGHT = 1.3;
+const BAR_WIDTH = 84;
+const BAR_HEIGHT = 10;
+const BAR_GAP = 34;
 
-// TikTok draws its own chrome over the photo: username, caption and music ticker along
-// the bottom, and the like/comment/share column down the right. Text is kept out of both.
-const BOTTOM_PADDING = 380;
-const RIGHT_SAFE_AREA = 170;
+interface Word {
+  text: string;
+  accent: boolean;
+}
 
 let fontsReady = false;
 
@@ -59,7 +63,7 @@ export async function composeSlides(
   return files;
 }
 
-/** Scales the background to fill 9:16 and centre-crops the overflow. */
+/** Scales the background to fill the frame and centre-crops the overflow. */
 function drawCover(ctx: SKRSContext2D, image: Awaited<ReturnType<typeof loadImage>>): void {
   const scale = Math.max(SLIDE_WIDTH / image.width, SLIDE_HEIGHT / image.height);
   const width = image.width * scale;
@@ -70,45 +74,57 @@ function drawCover(ctx: SKRSContext2D, image: Awaited<ReturnType<typeof loadImag
 /** Dark gradient behind the text. Without it, light backgrounds swallow white type. */
 function drawScrim(ctx: SKRSContext2D, isHook: boolean): void {
   if (isHook) {
-    ctx.fillStyle = "rgba(0, 0, 0, 0.45)";
+    const radial = ctx.createLinearGradient(0, 0, 0, SLIDE_HEIGHT);
+    radial.addColorStop(0, "rgba(0, 0, 0, 0.62)");
+    radial.addColorStop(0.5, "rgba(0, 0, 0, 0.5)");
+    radial.addColorStop(1, "rgba(0, 0, 0, 0.72)");
+    ctx.fillStyle = radial;
     ctx.fillRect(0, 0, SLIDE_WIDTH, SLIDE_HEIGHT);
     return;
   }
-  const gradient = ctx.createLinearGradient(0, SLIDE_HEIGHT * 0.38, 0, SLIDE_HEIGHT);
+  const gradient = ctx.createLinearGradient(0, SLIDE_HEIGHT * 0.3, 0, SLIDE_HEIGHT);
   gradient.addColorStop(0, "rgba(0, 0, 0, 0)");
-  gradient.addColorStop(0.55, "rgba(0, 0, 0, 0.62)");
-  gradient.addColorStop(1, "rgba(0, 0, 0, 0.88)");
+  gradient.addColorStop(0.45, "rgba(0, 0, 0, 0.72)");
+  gradient.addColorStop(1, "rgba(0, 0, 0, 0.94)");
   ctx.fillStyle = gradient;
   ctx.fillRect(0, 0, SLIDE_WIDTH, SLIDE_HEIGHT);
 }
 
-function drawText(ctx: SKRSContext2D, text: string, isHook: boolean): void {
-  const maxWidth = SLIDE_WIDTH - SIDE_PADDING * 2 - (isHook ? 0 : RIGHT_SAFE_AREA);
-  const maxHeight = isHook ? SLIDE_HEIGHT * 0.5 : SLIDE_HEIGHT * 0.36;
+function drawText(ctx: SKRSContext2D, raw: string, isHook: boolean): void {
+  const maxWidth = SLIDE_WIDTH - SIDE_PADDING * 2;
+  const maxHeight = isHook ? SLIDE_HEIGHT * 0.48 : SLIDE_HEIGHT * 0.4;
   const family = isHook ? BOLD : SEMI;
 
-  let size = isHook ? 96 : 62;
-  let lines = wrap(ctx, text, maxWidth, size, family);
+  let size = isHook ? 94 : 60;
+  let lines = wrap(ctx, tokenize(raw), maxWidth, size, family);
   while (size > 28 && lines.length * size * LINE_HEIGHT > maxHeight) {
     size -= 2;
-    lines = wrap(ctx, text, maxWidth, size, family);
+    lines = wrap(ctx, tokenize(raw), maxWidth, size, family);
   }
 
   const blockHeight = lines.length * size * LINE_HEIGHT;
-  const startY = isHook
-    ? (SLIDE_HEIGHT - blockHeight) / 2 + size
-    : SLIDE_HEIGHT - BOTTOM_PADDING - blockHeight + size;
+  const top = isHook
+    ? (SLIDE_HEIGHT - blockHeight) / 2
+    : SLIDE_HEIGHT - BOTTOM_PADDING - blockHeight;
+
+  drawAccentBar(ctx, top - BAR_GAP - BAR_HEIGHT, isHook);
 
   ctx.font = `${size}px ${family}`;
-  ctx.textAlign = isHook ? "center" : "left";
-  ctx.fillStyle = "#ffffff";
-  ctx.shadowColor = "rgba(0, 0, 0, 0.75)";
-  ctx.shadowBlur = 18;
-  ctx.shadowOffsetY = 3;
+  ctx.textAlign = "left";
+  ctx.textBaseline = "alphabetic";
+  ctx.shadowColor = "rgba(0, 0, 0, 0.85)";
+  ctx.shadowBlur = 22;
+  ctx.shadowOffsetY = 4;
 
-  const x = isHook ? SLIDE_WIDTH / 2 : SIDE_PADDING;
   lines.forEach((line, i) => {
-    ctx.fillText(line, x, startY + i * size * LINE_HEIGHT);
+    const y = top + i * size * LINE_HEIGHT + size;
+    let x = isHook ? (SLIDE_WIDTH - lineWidth(ctx, line)) / 2 : SIDE_PADDING;
+    const space = ctx.measureText(" ").width;
+    for (const word of line) {
+      ctx.fillStyle = word.accent ? ACCENT : "#ffffff";
+      ctx.fillText(word.text, x, y);
+      x += ctx.measureText(word.text).width + space;
+    }
   });
 
   ctx.shadowColor = "transparent";
@@ -116,33 +132,61 @@ function drawText(ctx: SKRSContext2D, text: string, isHook: boolean): void {
   ctx.shadowOffsetY = 0;
 }
 
+/** A short red rule above the text block — it anchors the eye and ties the slides together. */
+function drawAccentBar(ctx: SKRSContext2D, y: number, isHook: boolean): void {
+  ctx.fillStyle = ACCENT;
+  const x = isHook ? (SLIDE_WIDTH - BAR_WIDTH) / 2 : SIDE_PADDING;
+  ctx.fillRect(x, y, BAR_WIDTH, BAR_HEIGHT);
+}
+
 function drawCounter(ctx: SKRSContext2D, current: number, total: number): void {
-  ctx.font = `34px ${SEMI}`;
+  ctx.font = `32px ${SEMI}`;
   ctx.textAlign = "right";
-  ctx.fillStyle = "rgba(255, 255, 255, 0.72)";
-  ctx.fillText(`${current}/${total}`, SLIDE_WIDTH - SIDE_PADDING, 110);
+  ctx.fillStyle = "rgba(255, 255, 255, 0.75)";
+  ctx.fillText(`${current}/${total}`, SLIDE_WIDTH - SIDE_PADDING, 92);
+  ctx.textAlign = "left";
+}
+
+/** Splits `*марковані*` words out of the line so they can be drawn in the accent colour. */
+function tokenize(text: string): Word[] {
+  return text
+    .split(/\s+/)
+    .filter(Boolean)
+    .map((token) => {
+      const accent = token.includes("*");
+      return { text: token.replace(/\*/g, ""), accent };
+    })
+    .filter((word) => word.text.length > 0);
 }
 
 function wrap(
   ctx: SKRSContext2D,
-  text: string,
+  words: Word[],
   maxWidth: number,
   size: number,
   family: string,
-): string[] {
+): Word[][] {
   ctx.font = `${size}px ${family}`;
-  const lines: string[] = [];
-  let current = "";
+  const lines: Word[][] = [];
+  let current: Word[] = [];
 
-  for (const word of text.split(/\s+/)) {
-    const candidate = current ? `${current} ${word}` : word;
-    if (current && ctx.measureText(candidate).width > maxWidth) {
+  for (const word of words) {
+    const candidate = [...current, word];
+    if (current.length > 0 && lineWidth(ctx, candidate) > maxWidth) {
       lines.push(current);
-      current = word;
+      current = [word];
     } else {
       current = candidate;
     }
   }
-  if (current) lines.push(current);
+  if (current.length > 0) lines.push(current);
   return lines;
+}
+
+/** Words are measured individually because they are also drawn individually — measuring the
+ *  joined string instead would drift against the per-word x advance and offset centred lines. */
+function lineWidth(ctx: SKRSContext2D, line: Word[]): number {
+  const space = ctx.measureText(" ").width;
+  const words = line.reduce((sum, w) => sum + ctx.measureText(w.text).width, 0);
+  return words + space * Math.max(0, line.length - 1);
 }
