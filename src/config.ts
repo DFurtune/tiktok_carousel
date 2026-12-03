@@ -8,9 +8,16 @@ export const FONTS_DIR = path.join(ROOT, "assets", "fonts");
 export const TOPICS_FILE = path.join(ROOT, "topics.yaml");
 
 // Model names live here because Google renames them more often than the rest of this code changes.
-// Pinned on purpose: the `-latest` aliases carry the whole platform's traffic and were
-// returning 503 "high demand" and hanging requests, while a pinned version answered instantly.
-export const TEXT_MODEL = process.env.TEXT_MODEL ?? "gemini-3.5-flash";
+// A list, not a single model: "high demand" 503s hit individual models, so moving to another
+// one recovers far faster than waiting out a backoff on the one that is saturated.
+// Ordered by output quality for Ukrainian prose; the lite models are the last resort.
+export const TEXT_MODELS = (
+  process.env.TEXT_MODELS ??
+  "gemini-3.5-flash,gemini-3.8-flash,gemini-flash-latest,gemini-3.5-flash-lite"
+)
+  .split(",")
+  .map((name) => name.trim())
+  .filter(Boolean);
 export const IMAGE_MODEL = process.env.IMAGE_MODEL ?? "gemini-2.5-flash-image";
 // Gemini image models are billing-only (free tier reports limit: 0), so FLUX leads.
 export const IMAGE_PROVIDER = process.env.IMAGE_PROVIDER ?? "cloudflare";

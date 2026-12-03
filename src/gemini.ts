@@ -17,7 +17,26 @@ interface GeminiResponse {
   promptFeedback?: { blockReason?: string };
 }
 
-async function post(model: string, payload: unknown, attempts = 4): Promise<GeminiResponse> {
+/**
+ * Walks the model list, giving each a short retry loop. A saturated model stays saturated
+ * for minutes, so switching models beats waiting out a longer backoff on the same one.
+ */
+async function post(models: string[], payload: unknown): Promise<GeminiResponse> {
+  let last: unknown;
+  for (const model of models) {
+    try {
+      return await postOne(model, payload, 3);
+    } catch (err) {
+      last = err;
+      if (model !== models[models.length - 1]) {
+        console.warn(`  [gemini] ${model} unavailable, falling back to the next model`);
+      }
+    }
+  }
+  throw last instanceof Error ? last : new GeminiError(String(last));
+}
+
+async function postOne(model: string, payload: unknown, attempts: number): Promise<GeminiResponse> {
   const url = `${GEMINI_BASE}/${model}:generateContent`;
   // Read outside the loop: a missing key is a config error, not a transient one,
   // and retrying it four times only buries the real cause under backoff delays.
@@ -42,8 +61,8 @@ async function post(model: string, payload: unknown, attempts = 4): Promise<Gemi
       // status, so it has to be caught here or it escapes the retry loop entirely.
       last = err instanceof Error ? `${err.name}: ${err.message}` : String(err);
     }
-    console.warn(`  [gemini] attempt ${attempt + 1} failed (${last.slice(0, 120)}), retrying`);
-    await sleep(5000 * (attempt + 1));
+    console.warn(`  [gemini] ${model} attempt ${attempt + 1}: ${last.slice(0, 110)}`);
+    await sleep(8000 * (attempt + 1));
   }
   throw new GeminiError(`${model}: ${last}`);
 }
@@ -64,12 +83,12 @@ function firstText(data: GeminiResponse): string {
 
 /** Structured generation. responseSchema guarantees the shape of the reply. */
 export async function generateJson<T>(
-  model: string,
+  models: string[],
   prompt: string,
   schema: unknown,
   temperature = 0.9,
 ): Promise<T> {
-  const data = await post(model, {
+  const data = await post(models, {
     contents: [{ role: "user", parts: [{ text: prompt }] }],
     generationConfig: {
       temperature,
@@ -94,7 +113,7 @@ export async function generateImage(model: string, prompt: string): Promise<Buff
   let last: unknown;
   for (const payload of variants) {
     try {
-      const data = await post(model, payload, 3);
+      const data = await postOne(model, payload, 3);
       const part = data.candidates?.[0]?.content?.parts?.find((p) => p.inlineData?.data);
       if (part?.inlineData) return Buffer.from(part.inlineData.data, "base64");
       throw new GeminiError("response contained no image");

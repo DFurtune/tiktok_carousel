@@ -69,13 +69,22 @@ earliest, so an unwanted line can be deleted from `topics.yaml` after the Telegr
 
 | Service | Free allowance | One run costs | Resets |
 |---|---|---|---|
-| Cloudflare Workers AI | 10,000 neurons/day | ~770 (8 images at 8 steps) | UTC midnight |
+| Cloudflare Workers AI | 10,000 neurons/day | roughly 1,200–2,000 (8 images at 8 steps) | 00:00 UTC |
 | Gemini text | per-minute and per-day request limits | 1–2 requests | rolling |
 
-A normal day uses under 10% of the Cloudflare allowance. It only runs out during heavy
-testing, when several full generations are triggered back to back. When that happens the run
-aborts immediately with an explicit message instead of retrying — the daily cap does not come
-back mid-run. The topic stays `pending`, so the next scheduled run picks it up unchanged.
+The per-image cost is wider than the published step price suggests, because processed tiles
+are billed on top of diffusion steps. Measured against the dashboard, eight slides land
+somewhere between 1,200 and 2,000 neurons, so the daily allowance is good for roughly five to
+eight full runs. One scheduled post a day uses well under a quarter of it.
+
+The limit is only reached during heavy testing, when several generations run back to back.
+When that happens the run aborts immediately with an explicit message instead of retrying —
+the daily cap does not come back mid-run. The topic stays `pending`, so the next scheduled
+run picks it up unchanged.
+
+Trust the API response over the dashboard. Cloudflare's "Neurons used today" widget lags
+behind enforcement and will happily show 6.6k/10k while the API is already returning 429;
+the "Text-to-Image Neurons" figure under Cost Metrics tracks reality more closely.
 
 Gemini image models are **not** usable here: they report `limit: 0` on the free tier, meaning
 billing-only. They stay reachable behind `IMAGE_PROVIDER=gemini` for a paid project, and are
@@ -112,9 +121,11 @@ order for softness that nothing downstream can undo.
 **Fonts are committed to the repo.** Otherwise local and CI renders pick up different system
 faces and the layout drifts unnoticed.
 
-**The text model is pinned, not `-latest`.** The `gemini-*-latest` aliases carry the whole
-platform's traffic and were returning 503 and hanging requests, while a pinned version
-answered instantly.
+**Text generation walks a list of models, it does not retry one.** `TEXT_MODELS` is ordered
+by output quality for Ukrainian, lite models last. A "high demand" 503 hits an individual
+model and lasts minutes, so moving to the next one recovers far faster than any backoff on
+the saturated one. Pinned versions lead the list because the `-latest` aliases carry the
+whole platform's traffic and were the first to start timing out.
 
 **Retries catch exceptions, not just status codes.** A `fetch` timeout throws `TimeoutError`
 past the `res.status` check — without a `try` around the request it killed the whole run on

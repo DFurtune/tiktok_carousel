@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 
-import { MAX_SLIDES, MIN_SLIDES, PROMPTS_DIR, TEXT_MODEL } from "./config.js";
+import { MAX_SLIDES, MIN_SLIDES, PROMPTS_DIR, TEXT_MODELS } from "./config.js";
 import { generateJson } from "./gemini.js";
 import type { Script, Topic } from "./types.js";
 
@@ -40,7 +40,7 @@ export async function writeScript(topic: Topic): Promise<Script> {
     maxSlides: String(MAX_SLIDES),
   });
 
-  const script = await generateJson<Script>(TEXT_MODEL, prompt, SCHEMA);
+  const script = await generateJson<Script>(TEXT_MODELS, prompt, SCHEMA);
   return normalise(script);
 }
 

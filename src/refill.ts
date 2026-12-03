@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 
-import { PROMPTS_DIR, REFILL_COUNT, TEXT_MODEL } from "./config.js";
+import { PROMPTS_DIR, REFILL_COUNT, TEXT_MODELS } from "./config.js";
 import { generateJson } from "./gemini.js";
 import type { Topic } from "./types.js";
 
@@ -33,7 +33,7 @@ export async function proposeTopics(existing: Topic[]): Promise<Topic[]> {
     .replace("{existing}", existing.map((t) => `- ${t.title} (${t.era})`).join("\n"));
 
   const result = await generateJson<{ topics: Omit<Topic, "status">[] }>(
-    TEXT_MODEL,
+    TEXT_MODELS,
     prompt,
     SCHEMA,
     1.0,
