@@ -66,10 +66,23 @@ function normalise(script: Script): Script {
     hook: collapse(script.hook),
     slides,
     // Emphasis markers are a rendering instruction; the Telegram caption is plain text.
-    caption: collapse(script.caption).replace(/\*/g, ""),
+    caption: collapseParagraphs(script.caption).replace(/\*/g, ""),
   };
 }
 
 function collapse(value: string): string {
   return value.replace(/\s+/g, " ").trim();
+}
+
+/**
+ * Same tidy-up as collapse(), but paragraph breaks survive — the caption is multi-paragraph
+ * prose, and a blanket \s+ collapse would fuse it into one block.
+ * Splits on any run of newlines because the model is inconsistent about using one or two.
+ */
+function collapseParagraphs(value: string): string {
+  return value
+    .split(/\n+/)
+    .map((paragraph) => paragraph.replace(/[^\S\n]+/g, " ").trim())
+    .filter(Boolean)
+    .join("\n\n");
 }

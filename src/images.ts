@@ -20,10 +20,11 @@ export class QuotaExhaustedError extends Error {}
 
 export function buildPrompt(topic: Topic, imagePrompt: string): string {
   // topic.era is repeated here on purpose — the style suffix alone does not anchor the period.
+  // The era leads the prompt because diffusion models weight the opening clause most
+  // heavily; further back it loses to the scene and clothing drifts to the present day.
   return [
-    IMAGE_PROMPT_PREFIX,
+    `${IMAGE_PROMPT_PREFIX} ${topic.era}.`,
     `Scene: ${imagePrompt}.`,
-    `Setting: ${topic.era}.`,
     `Visual style: ${topic.style}.`,
     IMAGE_PROMPT_SUFFIX,
   ].join(" ");

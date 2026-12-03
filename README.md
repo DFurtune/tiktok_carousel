@@ -108,9 +108,21 @@ rather than on top of the text.
 with no focal subject. Eight cost roughly 100 neurons each, which still leaves about 100 free
 images a day — plenty for eight slides.
 
-**The image prompt is written as a brief to a photographer.** `Photorealistic cinematic
-documentary photograph… Scene: … Setting: … Visual style: …` pulls FLUX out of abstract mood
-and into a concrete scene far more reliably than a comma-separated list of adjectives.
+**The image prompt is written as a brief to a photographer.** `Authentic documentary
+photograph… in <era>. Scene: … Visual style: …` pulls FLUX out of abstract mood and into a
+concrete scene far more reliably than a comma-separated list of adjectives. The word
+"cinematic" is deliberately absent — it drags the output towards graded, staged movie stills.
+The era sits in the opening clause because diffusion models weight the start of a prompt most
+heavily; further back, clothing drifts towards the present day.
+
+**The suffix names what the output must not be.** `not a painting, not an illustration, not
+CGI, not a 3D render, not AI-looking` does more for realism than any amount of positive
+description, and `natural available light, candid and unposed, imperfect handheld framing`
+beats "dramatic lighting", which is a request for stylisation.
+
+**Topic `style` fields must describe what a camera would capture.** "Painterly documentary
+realism" and similar "aesthetics" are an order for illustration. Even for events predating
+photography the slides are photorealistic reconstructions, never period artwork.
 
 **Emphasis via `*asterisks*`.** The model marks one to three key words per slide and the
 renderer draws them in red. Without it the text reads as a flat grey wall.

@@ -18,16 +18,40 @@ async function call(
   }
 }
 
+// Telegram rejects anything past 4096 characters. Splitting here is cheap insurance against
+// an over-long caption failing the run after the images have already been paid for.
+const MAX_MESSAGE = 4000;
+
 export async function sendMessage(text: string): Promise<void> {
-  await call(
-    "sendMessage",
-    JSON.stringify({
-      chat_id: requireEnv("TG_CHAT_ID"),
-      text,
-      disable_web_page_preview: true,
-    }),
-    { "Content-Type": "application/json" },
-  );
+  for (const chunk of splitMessage(text)) {
+    await call(
+      "sendMessage",
+      JSON.stringify({
+        chat_id: requireEnv("TG_CHAT_ID"),
+        text: chunk,
+        disable_web_page_preview: true,
+      }),
+      { "Content-Type": "application/json" },
+    );
+  }
+}
+
+/** Splits on paragraph boundaries so a long caption never breaks mid-sentence. */
+function splitMessage(text: string): string[] {
+  if (text.length <= MAX_MESSAGE) return [text];
+
+  const chunks: string[] = [];
+  let current = "";
+  for (const paragraph of text.split("\n\n")) {
+    if (current && current.length + paragraph.length + 2 > MAX_MESSAGE) {
+      chunks.push(current);
+      current = paragraph;
+    } else {
+      current = current ? `${current}\n\n${paragraph}` : paragraph;
+    }
+  }
+  if (current) chunks.push(current);
+  return chunks;
 }
 
 /**

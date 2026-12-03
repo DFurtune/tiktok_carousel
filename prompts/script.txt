@@ -36,6 +36,9 @@ IMAGE PROMPT RULES (image_prompt field, English)
   a vehicle, a room. "Smoke over a ruined city" is a mood; "a bicycle twisted against a
   collapsed brick wall, ash in the air" is a photograph. Write the second kind.
 - State the framing: close-up, waist-level shot, wide shot from across the street.
+- Describe an observed moment, not a composed tableau. Ordinary, unheroic detail is what
+  reads as a real photograph: worn surfaces, bad weather, cluttered rooms, mud, people
+  caught mid-action with their backs turned. Avoid symmetry, hero poses and staged centring.
 - NEVER name a real person or reference a recognizable individual. Describe them generically instead:
   age, gender, clothing, surroundings, era.
   Example: instead of "Tsutomu Yamaguchi" write "a Japanese man in his late twenties, burn bandages, ruined city".
@@ -47,7 +50,20 @@ IMAGE PROMPT RULES (image_prompt field, English)
 - Do not describe the visual style. The pipeline appends a shared style suffix automatically.
 
 CAPTION RULES (caption field, Ukrainian)
-- 2 to 4 sentences summarising the story without spoiling the final slide.
+Write a short piece of narrative prose, not a summary. Two or three paragraphs,
+roughly 700 to 1200 characters in total. Separate paragraphs with a blank line.
+
+Structure:
+- Paragraph 1 — the setting and the people: where, when, who, and what the situation
+  looked like before anything went wrong.
+- Paragraph 2 — what actually happened, told in order, with the concrete detail the
+  slides had no room for: names, distances, times, decisions.
+- Paragraph 3 — the aftermath: what it changed, what was established later, or what
+  remains unexplained. Optional if the story closes naturally in two.
+
+- Unlike the slides, this may give away the ending. It is read alongside the carousel,
+  not before it.
+- Add substance the slides could not carry. Do not restate the slide lines in other words.
 - Same restrained register as the slides: no hype, no "змінили історію людства",
-  no "на межі людських можливостей", no rhetorical questions.
-- No hashtags, no emoji, no call to action.
+  no "на межі людських можливостей", no rhetorical questions, no second-person address.
+- No hashtags, no emoji, no call to action, no emphasis asterisks.

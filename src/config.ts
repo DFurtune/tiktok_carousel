@@ -37,17 +37,25 @@ export const REFILL_COUNT = 5;
 
 // Framing the request as a brief to a documentary photographer pulls FLUX away from
 // generic moody haze and towards a concrete, readable scene.
+// "cinematic" is deliberately absent: it pulls hard towards graded, staged movie stills,
+// which is the opposite of the candid archive look this channel wants.
+// The topic's era is appended to this sentence by buildPrompt, so the period lands
+// in the opening clause where the model weights it most.
 export const IMAGE_PROMPT_PREFIX =
-  "Photorealistic cinematic documentary photograph by a professional photojournalist.";
+  "Authentic documentary photograph, real photojournalism, shot on 35mm film in";
 
 // "period-accurate" and "no modern objects" are load-bearing: without them the image model
 // happily drops a glass office tower and a computer monitor into a 1945 scene.
 // The sharpness clauses matter just as much — at 4 steps FLUX defaults to soft mush.
 export const IMAGE_PROMPT_SUFFIX =
-  "one clear focal subject in sharp focus, strong visual storytelling, " +
-  "dramatic but realistic lighting, period-accurate clothing objects and architecture, " +
-  "no modern objects, crisp detail, vertical 3:4 composition, " +
-  "not blurry, no heavy fog, no text, no captions, no watermark, no logos";
+  "one clear focal subject in sharp focus, natural available light, " +
+  "candid and unposed, imperfect handheld framing, true-to-life colour, " +
+  "visible film grain and real photographic texture, " +
+  "period-accurate clothing objects and architecture, no modern objects, " +
+  "crisp detail, vertical 3:4 composition, not blurry, no heavy fog, " +
+  "no text, no captions, no watermark, no logos, " +
+  "not a painting, not an illustration, not a drawing, not CGI, not a 3D render, " +
+  "not digital art, not AI-looking, no glossy retouching";
 
 // FLUX schnell accepts up to 8 diffusion steps. The default 4 is visibly softer, and at
 // roughly 100 neurons per image this still leaves ~100 images a day on the free tier.
