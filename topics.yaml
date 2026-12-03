@@ -40,11 +40,46 @@
   angle: nine hikers who cut their tent open from the inside and walked into the freezing night
   era: Northern Urals, February 1959
   style: harsh winter night, high contrast monochrome photograph, hard cold moonlight, crisp snow detail
-  status: pending
+  status: done
 
 - id: tokaimura
   title: Аварія в Токаймурі
   angle: a criticality accident at a nuclear fuel facility and the 83 days that followed
   era: Japan, September 1999
   style: sterile institutional interiors, cold fluorescent light, desaturated late-1990s photograph
+  status: pending
+
+- id: voynich-manuscript
+  title: "Рукопис Войнича"
+  angle: "A mysterious medieval codex filled with unreadable text and strange botanical illustrations that has baffled cryptographers for centuries."
+  era: "Prague and Northern Italy, 15th Century"
+  style: "Sharp high-contrast parchment texture, aged vellum palette, studio lighting, detailed macro photography"
+  status: pending
+
+- id: antikythera-mechanism
+  title: "Кінтітерський механізм"
+  angle: "An ancient Greek analogue computer recovered from a shipwreck, used to predict astronomical positions and eclipses centuries ahead of its time."
+  era: "Aegean Sea, 1st Century BC"
+  style: "Clean studio lighting, corroded bronze and dark sea-blue palette, sharp archaeological artifact photography"
+  status: pending
+
+- id: radium-girls
+  title: "Дівчата з радієм"
+  angle: "Factory workers who painted watch dials with self-luminous paint and fought for labor rights after suffering horrific occupational poisoning."
+  era: "New Jersey, USA, 1920s"
+  style: "Sharp archival industrial photography, high-contrast black and white palette, directional window lighting"
+  status: pending
+
+- id: great-stink-london
+  title: "Великий сморід у Лондоні"
+  angle: "An environmental crisis in Victorian London that forced the rapid engineering and construction of the city's modern sewer system."
+  era: "London, England, July 1858"
+  style: "Crisp urban architectural photography, overcast daylight, sepia and slate grey palette"
+  status: pending
+
+- id: tuskegee-syphilis-study
+  title: "Експеримент у Таскігі"
+  angle: "A clinical study on the natural progression of untreated syphilis that became a watershed moment for medical ethics and informed consent."
+  era: "Alabama, USA, 1932 to 1972"
+  style: "Sharp documentary photography, neutral daylight palette, clean minimalist composition"
   status: pending
