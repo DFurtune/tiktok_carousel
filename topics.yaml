@@ -54,7 +54,7 @@
   angle: "A mysterious medieval codex filled with unreadable text and strange botanical illustrations that has baffled cryptographers for centuries."
   era: "Prague and Northern Italy, 15th Century"
   style: "Sharp high-contrast parchment texture, aged vellum palette, studio lighting, detailed macro photography"
-  status: pending
+  status: done
 
 - id: antikythera-mechanism
   title: "Кінтітерський механізм"
