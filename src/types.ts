@@ -5,6 +5,8 @@ export interface Topic {
   era: string;
   style: string;
   status: "pending" | "done" | "failed";
+  /** Set when the carousel actually reached Telegram; guards the same-day retry slots. */
+  published?: string;
 }
 
 export interface Slide {

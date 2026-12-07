@@ -65,6 +65,24 @@ disasters within a month.
 Editorial veto stays with the operator: a topic does not air until the next day at the
 earliest, so an unwanted line can be deleted from `topics.yaml` after the Telegram notice.
 
+## Schedule and retries
+
+The workflow runs at three times a day, roughly forty minutes apart. The extra slots exist
+because the dominant failure is a transient 503 across every Gemini model at once, which
+clears on its own within tens of minutes.
+
+Waiting between jobs rather than sleeping inside one is deliberate: a sleeping job bills the
+whole wait as runner minutes, while an idle schedule costs nothing.
+
+Publishing to Telegram is not idempotent, so a second slot must not post again. When a
+carousel reaches the channel, its topic gets `published: <date>` alongside `status: done`,
+and any later run that same day exits immediately. `--topic` bypasses the guard for
+deliberate manual runs.
+
+Only the last slot reports a failure to Telegram. Alerting on the earlier ones would notify
+about something that is about to be retried automatically, which trains the channel to be
+ignored.
+
 ## Quotas
 
 | Service | Free allowance | One run costs | Resets |

@@ -2,7 +2,14 @@ name: daily carousel
 
 on:
   schedule:
+    # Three attempts rather than one: the usual failure is a transient 503 across every
+    # Gemini model at once, which clears in tens of minutes. Waiting between jobs is free,
+    # whereas sleeping inside a job bills the whole wait as runner minutes.
+    # Odd minutes on purpose — GitHub queues every :00 schedule at once and drops what it
+    # cannot place. Only the last slot raises the alarm.
     - cron: "43 10 * * *"
+    - cron: "23 11 * * *"
+    - cron: "3 12 * * *"
   workflow_dispatch:
     inputs:
       topic:
@@ -50,8 +57,11 @@ jobs:
             git push
           fi
 
+      # Earlier slots stay silent: a failure there is retried automatically within the hour,
+      # so alerting on it would train the channel to be ignored. A manual run has no
+      # github.event.schedule, so it always reports.
       - name: Report failure to Telegram
-        if: failure()
+        if: failure() && github.event.schedule != '43 10 * * *' && github.event.schedule != '23 11 * * *'
         env:
           TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
           TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}

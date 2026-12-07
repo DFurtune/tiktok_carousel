@@ -8,7 +8,14 @@ import { generateBackgrounds } from "./images.js";
 import { publish, sendMessage } from "./publish.js";
 import { proposeTopics } from "./refill.js";
 import { writeScript } from "./script.js";
-import { appendTopics, countPending, loadTopics, pickTopic, setStatus } from "./topics.js";
+import {
+  appendTopics,
+  countPending,
+  loadTopics,
+  markDone,
+  pickTopic,
+  publishedToday,
+} from "./topics.js";
 
 const { values } = parseArgs({
   options: {
@@ -62,10 +69,17 @@ async function refillIfLow(): Promise<void> {
 
 async function run(): Promise<void> {
   assertSecrets();
+
+  const day = new Date().toISOString().slice(0, 10);
+  const already = values.topic ? undefined : publishedToday(day);
+  if (already) {
+    console.log(`\n✓ ${already.title} already published on ${day}, nothing to do`);
+    return;
+  }
+
   await refillIfLow();
 
   const topic = pickTopic(values.topic);
-  const day = new Date().toISOString().slice(0, 10);
   const outDir = path.join(BUILD_DIR, `${day}__${topic.id}`);
   mkdirSync(outDir, { recursive: true });
 
@@ -95,7 +109,7 @@ async function run(): Promise<void> {
     console.log(`  skipped, slides are in ${outDir}`);
   } else {
     await publish(day, topic.title, script.caption, slides);
-    setStatus(topic.id, "done");
+    markDone(topic.id, day);
     console.log("  sent to Telegram");
   }
 }

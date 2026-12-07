@@ -53,7 +53,7 @@ export function pickTopic(explicitId?: string): Topic {
  * Rewrites only the status line of one topic instead of re-serialising the file,
  * so comments and formatting in topics.yaml survive.
  */
-export function setStatus(id: string, status: Topic["status"]): void {
+export function markDone(id: string, day: string): void {
   const lines = readFileSync(TOPICS_FILE, "utf8").split("\n");
   let inTopic = false;
   let changed = false;
@@ -62,11 +62,19 @@ export function setStatus(id: string, status: Topic["status"]): void {
     if (/^\s*-\s+id:\s*/.test(line)) {
       inTopic = line.replace(/^\s*-\s+id:\s*/, "").trim() === id;
     } else if (inTopic && /^\s*status:\s*/.test(line)) {
-      lines[i] = line.replace(/status:\s*\S+/, `status: ${status}`);
+      lines.splice(i, 1, line.replace(/status:\s*\S+/, "status: done"), `  published: ${day}`);
       changed = true;
       break;
     }
   }
   if (!changed) throw new Error(`Could not find status field for topic: ${id}`);
   writeFileSync(TOPICS_FILE, lines.join("\n"), "utf8");
+}
+
+/**
+ * Publishing to Telegram is not idempotent, so the retry slots later in the day must be able
+ * to tell that the post already went out. The queue file doubles as that record.
+ */
+export function publishedToday(day: string): Topic | undefined {
+  return loadTopics().find((t) => t.published === day);
 }
