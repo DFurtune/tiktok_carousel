@@ -141,7 +141,14 @@ whole platform's traffic and were the first to start timing out.
 
 **Retries catch exceptions, not just status codes.** A `fetch` timeout throws `TimeoutError`
 past the `res.status` check — without a `try` around the request it killed the whole run on
-the first attempt.
+the first attempt. A dropped connection surfaces the same way, as a bare `fetch failed` with
+no status to inspect.
+
+**Telegram calls retry too, and rebuild their body each attempt.** Publishing is the only
+step that runs after the image quota has already been spent, and the slide upload is a single
+multipart request of several megabytes — the most fragile call in the pipeline. Retrying it
+means reconstructing the `FormData`: one carrying Blobs is consumed by the first `fetch`, so
+a reused instance would retry with an empty body. 5xx and 429 retry, other 4xx stop.
 
 **`.npmrc` pins the public registry.** The global npm config on the author's machine points at
 an internal corporate proxy, which baked unreachable URLs into `package-lock.json` and made CI

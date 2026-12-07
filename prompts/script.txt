@@ -14,7 +14,7 @@ Only the image_prompt field is written in English.
 Use literary Ukrainian. No russianisms, no calques from Russian.
 
 SLIDE TEXT RULES
-- Restrained documentary tone. Let the facts carry the weight; do not amplify them with adjectives.
+- Restrained documentary tone. Let the facts carry the weight.
 - No clickbait: no "ви не повірите", no "шок", no listicles, no ALL CAPS, no emoji.
 - Slide 1 is the hook: a single sentence that creates tension through a fact, not a promise. Max 60 characters.
 - Slides 2 to N-1 unfold the story in chronological order. One complete thought per slide, 40 to 90 characters.
