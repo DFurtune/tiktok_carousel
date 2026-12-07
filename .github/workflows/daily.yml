@@ -7,9 +7,9 @@ on:
     # whereas sleeping inside a job bills the whole wait as runner minutes.
     # Odd minutes on purpose — GitHub queues every :00 schedule at once and drops what it
     # cannot place. Only the last slot raises the alarm.
-    - cron: "43 10 * * *"
-    - cron: "23 11 * * *"
-    - cron: "3 12 * * *"
+    - cron: "3 4 * * *"
+    - cron: "3 5 * * *"
+    - cron: "3 6 * * *"
   workflow_dispatch:
     inputs:
       topic:
