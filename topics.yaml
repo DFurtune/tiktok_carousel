@@ -76,11 +76,47 @@
   angle: "An environmental crisis in Victorian London that forced the rapid engineering and construction of the city's modern sewer system."
   era: "London, England, July 1858"
   style: "Crisp urban architectural photography, overcast daylight, sepia and slate grey palette"
-  status: pending
+  status: done
+  published: 2026-12-08
 
 - id: tuskegee-syphilis-study
   title: "Експеримент у Таскігі"
   angle: "A clinical study on the natural progression of untreated syphilis that became a watershed moment for medical ethics and informed consent."
   era: "Alabama, USA, 1932 to 1972"
   style: "Sharp documentary photography, neutral daylight palette, clean minimalist composition"
+  status: pending
+
+- id: broad-street-cholera-pump
+  title: "Епідемія холери на Брод-стріт"
+  angle: "How Dr. John Snow traced a deadly cholera outbreak to a single water pump handle, founding modern epidemiology."
+  era: "London, England, 1854"
+  style: "Victorian gaslit cobblestone street, dark cast-iron water pump, wet asphalt reflections, muted earth tones, sharp architectural detail"
+  status: pending
+
+- id: beach-pneumatic-transit
+  title: "Пневматичне метро Альфреда Біча"
+  angle: "An inventor secretly built New York City's first underground subway powered entirely by air pressure."
+  era: "New York, USA, 1870"
+  style: "Subterranean vaulted brick tunnel, ornate brass-trimmed wooden passenger car, warm tungsten lantern lighting, damp masonry textures"
+  status: pending
+
+- id: dutch-tulip-mania
+  title: "Тюльпаноманія в Нідерландах"
+  angle: "How a single rare tulip bulb became worth more than an Amsterdam townhouse, triggering history's first recorded financial bubble collapse."
+  era: "Amsterdam, Netherlands, 1637"
+  style: "17th-century merchant ledger room, polished dark oak surfaces, vivid striped tulip petals, cool natural window daylight, sharp detail"
+  status: pending
+
+- id: sutton-hoo-discovery
+  title: "Скарби Саттон-Гу"
+  angle: "The excavation of an Anglo-Saxon royal burial ship that completely reshaped historians' understanding of early medieval Britain."
+  era: "Suffolk, England, 1939"
+  style: "Archaeological earth trench, glinting gold and garnet Anglo-Saxon helmet fragments, damp dark soil, overcast countryside daylight"
+  status: pending
+
+- id: star-dust-flight-disappearance
+  title: "Таємниця рейсу Star Dust"
+  angle: "A British airliner vanished over the Andes after transmitting a cryptic Morse code signal, remaining unsolved until glacial ice revealed the wreckage decades later."
+  era: "Andes Mountains, South America, 1947"
+  style: "Jagged mountain peak ridge, gleaming aluminium aircraft debris embedded in blue glacier ice, stark sunlight, razor-sharp focus"
   status: pending
