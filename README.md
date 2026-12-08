@@ -65,6 +65,26 @@ disasters within a month.
 Editorial veto stays with the operator: a topic does not air until the next day at the
 earliest, so an unwanted line can be deleted from `topics.yaml` after the Telegram notice.
 
+## Carousel structure
+
+The first three slides each do a different job, and the prompt keeps them separate because
+collapsing them is the usual way a carousel loses its audience:
+
+1. **Context** — names the subject plainly. After this slide alone the reader knows who or
+   what the story is about, where and roughly when. Not a teaser.
+2. **Hook** — one hard piece of evidence: a number, a duration, a cost, a physical detail, or
+   an outcome that contradicts what the reader just assumed. An adjective is not a hook.
+3. **The turn** — states what does not add up, opening a question the rest of the carousel
+   answers. It must not answer it.
+
+Slides 4 to N-1 advance that question; slide N resolves it or states what stays unexplained.
+
+A closing call-to-action slide is appended in code, not written by the model: it is branding,
+it must not drift per topic, and the model has no business inventing claims about the feed.
+Its background is slide 1's image, blurred — it bookends the story and spends no extra image
+quota. The copy rotates by date across `CTA_TEXTS`, and each line stays literally true, since
+an algorithmic feed genuinely does not guarantee a second impression.
+
 ## Schedule and retries
 
 The workflow runs at three times a day, roughly forty minutes apart. The extra slots exist
@@ -144,6 +164,10 @@ photography the slides are photorealistic reconstructions, never period artwork.
 
 **Emphasis via `*asterisks*`.** The model marks one to three key words per slide and the
 renderer draws them in red. Without it the text reads as a flat grey wall.
+
+**The blurred background is overdrawn past the frame.** A blur samples beyond its source, so
+drawing the image at exact frame size fades the border to transparent. `drawCover` scales up
+by three times the blur radius to give it something to sample.
 
 **Topics must not ask for fog or grain.** `heavy mist` and `film grain` in `style` are an
 order for softness that nothing downstream can undo.

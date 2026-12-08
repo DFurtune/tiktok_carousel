@@ -2,7 +2,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { parseArgs } from "node:util";
 
-import { BUILD_DIR, REFILL_THRESHOLD } from "./config.js";
+import { BUILD_DIR, CTA_TEXTS, REFILL_THRESHOLD } from "./config.js";
 import { composeSlides } from "./compose.js";
 import { generateBackgrounds } from "./images.js";
 import { publish, sendMessage } from "./publish.js";
@@ -95,12 +95,17 @@ async function run(): Promise<void> {
     : await writeScript(topic);
   if (cached) console.log("  reused script.json (--force to regenerate)");
   writeFileSync(scriptFile, JSON.stringify(script, null, 2), "utf8");
-  console.log(`  hook: ${script.hook}`);
-  for (const slide of script.slides) console.log(`  ${slide.n}. ${slide.text}`);
+  const roles = ["context", "hook", "turn"];
+  for (const slide of script.slides) {
+    const role = roles[slide.n - 1];
+    console.log(`  ${slide.n}.${role ? ` [${role}]` : ""} ${slide.text}`);
+  }
 
   console.log("\n[2/3] images");
   const backgrounds = await generateBackgrounds(topic, script, outDir);
-  const slides = await composeSlides(script, backgrounds, outDir);
+  // Rotates by date so consecutive posts do not close with the same line.
+  const cta = CTA_TEXTS[Number(day.replaceAll("-", "")) % CTA_TEXTS.length] ?? CTA_TEXTS[0]!;
+  const slides = await composeSlides(script, backgrounds, outDir, cta);
 
   writeFileSync(path.join(outDir, "caption.txt"), script.caption, "utf8");
 

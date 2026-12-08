@@ -9,17 +9,45 @@ TASK
 Write a carousel script of {minSlides} to {maxSlides} slides.
 
 LANGUAGE
-All reader-facing text (hook, slide text, caption) MUST be in Ukrainian.
+All reader-facing text (slide text, caption) MUST be in Ukrainian.
 Only the image_prompt field is written in English.
 Use literary Ukrainian. No russianisms, no calques from Russian.
+
+STRUCTURE — the first three slides do three different jobs. Do not blur them together.
+
+Slide 1 — CONTEXT. Name the subject plainly. After this slide alone the reader must know
+who or what this is about, where and roughly when. This is not a teaser and not a question.
+Up to 80 characters.
+  Good: "У 1917 році фабрика в Нью-Джерсі найняла сотні молодих жінок."
+  Bad:  "Ця історія змінить твоє уявлення про роботу." — says nothing about the subject.
+
+Slide 2 — THE HOOK. One hard piece of evidence that makes the story worth the next minute.
+Pick whichever the facts actually support: a number, a span of time, a cost, a physical
+detail, or an outcome that contradicts what the reader just assumed. It must be concrete.
+An adjective is not a hook; a quantity, a duration or an image is.
+  Good: "Щоб лінія була тонкою, пензель загострювали губами."
+  Bad:  "Умови праці були жахливими." — an opinion, not evidence.
+
+Slide 3 — THE TURN. Set the hook: state the thing that does not add up. The detail that
+makes the obvious explanation impossible, or the consequence that should not have followed.
+It must open a question that the rest of the carousel answers. Do NOT answer it here.
+  Good: "Компанія мала результати розтинів — і сім років мовчала."
+  Bad:  "Далі сталося найстрашніше." — a promise of content, not a contradiction.
+
+Slides 4 to N-1 — unfold the story in chronological order, one complete thought per slide.
+Each slide must advance the answer to the question opened on slide 3. Do not resolve that
+question before slide N-1.
+
+Slide N — the resolution: how it ended, what it changed, or plainly what remains unexplained.
+It is NOT a call to subscribe and NOT a question to the audience. A separate closing slide
+is added automatically after yours, so do not write one.
 
 SLIDE TEXT RULES
 - Restrained documentary tone. Let the facts carry the weight.
 - No clickbait: no "ви не повірите", no "шок", no listicles, no ALL CAPS, no emoji.
-- Slide 1 is the hook: a single sentence that creates tension through a fact, not a promise. Max 60 characters.
-- Slides 2 to N-1 unfold the story in chronological order. One complete thought per slide, 40 to 90 characters.
-- The final slide closes the thought or states the consequence. It is NOT a call to subscribe and NOT a question to the audience.
+- Slides 2 onwards: 40 to 90 characters each.
 - Invent nothing. If you are not certain of a date, number or name, leave it out rather than guess.
+  This applies hardest to slides 2 and 3 — a fabricated hook is worse than a weak one.
 - Do not mention sources in the slide text.
 
 EMPHASIS MARKERS
@@ -28,7 +56,7 @@ Wrap one to three words per slide in asterisks, like *це*. Those words are ren
   or the verb the sentence turns on.
 - Never mark a whole clause or more than three words in a row. The emphasis has to be a spike,
   not a highlight over half the sentence.
-- Mark something on every slide, including the hook.
+- Mark something on every slide.
 
 IMAGE PROMPT RULES (image_prompt field, English)
 - 15 to 30 words describing one concrete visual scene.

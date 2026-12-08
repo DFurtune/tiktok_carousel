@@ -4,7 +4,7 @@ import path from "node:path";
 import { GlobalFonts, createCanvas, loadImage } from "@napi-rs/canvas";
 import type { SKRSContext2D } from "@napi-rs/canvas";
 
-import { ACCENT, FONTS_DIR, SLIDE_HEIGHT, SLIDE_WIDTH } from "./config.js";
+import { ACCENT, CTA_BLUR_PX, FONTS_DIR, SLIDE_HEIGHT, SLIDE_WIDTH } from "./config.js";
 import type { Script } from "./types.js";
 
 const BOLD = "MontserratBold";
@@ -37,38 +37,85 @@ export async function composeSlides(
   script: Script,
   backgrounds: string[],
   outDir: string,
+  ctaText: string,
 ): Promise<string[]> {
   registerFonts();
   const files: string[] = [];
+  const total = script.slides.length + 1;
 
   for (const slide of script.slides) {
     const background = backgrounds[slide.n - 1];
     if (!background) throw new Error(`No background generated for slide ${slide.n}`);
-
-    const isHook = slide.n === 1;
-    const canvas = createCanvas(SLIDE_WIDTH, SLIDE_HEIGHT);
-    const ctx = canvas.getContext("2d");
-
-    drawCover(ctx, await loadImage(background));
-    drawScrim(ctx, isHook);
-    drawText(ctx, isHook ? script.hook : slide.text, isHook);
-    drawCounter(ctx, slide.n, script.slides.length);
-
-    const file = path.join(outDir, `${String(slide.n).padStart(2, "0")}.png`);
-    writeFileSync(file, await canvas.encode("png"));
-    files.push(file);
-    console.log(`  [slide] ${path.basename(file)}`);
+    files.push(
+      await renderSlide(outDir, slide.n, total, background, slide.text, {
+        centred: slide.n === 1,
+      }),
+    );
   }
+
+  // The closing slide reuses the context image from slide 1, blurred: it bookends the story
+  // and spends no extra image quota.
+  const cover = backgrounds[0];
+  if (!cover) throw new Error("No background to build the closing slide from");
+  files.push(
+    await renderSlide(outDir, total, total, cover, ctaText, {
+      centred: true,
+      blur: CTA_BLUR_PX,
+      size: 68,
+    }),
+  );
 
   return files;
 }
 
+interface SlideStyle {
+  centred: boolean;
+  blur?: number;
+  /** Starting font size before the fit-to-box shrink loop. */
+  size?: number;
+}
+
+async function renderSlide(
+  outDir: string,
+  n: number,
+  total: number,
+  background: string,
+  text: string,
+  style: SlideStyle,
+): Promise<string> {
+  const canvas = createCanvas(SLIDE_WIDTH, SLIDE_HEIGHT);
+  const ctx = canvas.getContext("2d");
+
+  drawCover(ctx, await loadImage(background), style.blur);
+  drawScrim(ctx, style.centred);
+  drawText(ctx, text, style.centred, style.size);
+  drawCounter(ctx, n, total);
+
+  const file = path.join(outDir, `${String(n).padStart(2, "0")}.png`);
+  writeFileSync(file, await canvas.encode("png"));
+  console.log(`  [slide] ${path.basename(file)}`);
+  return file;
+}
+
 /** Scales the background to fill the frame and centre-crops the overflow. */
-function drawCover(ctx: SKRSContext2D, image: Awaited<ReturnType<typeof loadImage>>): void {
-  const scale = Math.max(SLIDE_WIDTH / image.width, SLIDE_HEIGHT / image.height);
+function drawCover(
+  ctx: SKRSContext2D,
+  image: Awaited<ReturnType<typeof loadImage>>,
+  blur?: number,
+): void {
+  // Overdraw past the edges: a blur samples beyond the source and would otherwise
+  // fade the frame border to transparent.
+  const bleed = blur ? blur * 3 : 0;
+  const scale = Math.max(
+    (SLIDE_WIDTH + bleed * 2) / image.width,
+    (SLIDE_HEIGHT + bleed * 2) / image.height,
+  );
   const width = image.width * scale;
   const height = image.height * scale;
+
+  if (blur) ctx.filter = `blur(${blur}px)`;
   ctx.drawImage(image, (SLIDE_WIDTH - width) / 2, (SLIDE_HEIGHT - height) / 2, width, height);
+  ctx.filter = "none";
 }
 
 /** Dark gradient behind the text. Without it, light backgrounds swallow white type. */
@@ -90,16 +137,16 @@ function drawScrim(ctx: SKRSContext2D, isHook: boolean): void {
   ctx.fillRect(0, 0, SLIDE_WIDTH, SLIDE_HEIGHT);
 }
 
-function drawText(ctx: SKRSContext2D, raw: string, isHook: boolean): void {
+function drawText(ctx: SKRSContext2D, raw: string, isHook: boolean, baseSize?: number): void {
   const maxWidth = SLIDE_WIDTH - SIDE_PADDING * 2;
   const maxHeight = isHook ? SLIDE_HEIGHT * 0.48 : SLIDE_HEIGHT * 0.4;
   const family = isHook ? BOLD : SEMI;
 
-  let size = isHook ? 94 : 60;
-  let lines = wrap(ctx, tokenize(raw), maxWidth, size, family);
+  let size = baseSize ?? (isHook ? 94 : 60);
+  let lines = layout(ctx, raw, maxWidth, size, family);
   while (size > 28 && lines.length * size * LINE_HEIGHT > maxHeight) {
     size -= 2;
-    lines = wrap(ctx, tokenize(raw), maxWidth, size, family);
+    lines = layout(ctx, raw, maxWidth, size, family);
   }
 
   const blockHeight = lines.length * size * LINE_HEIGHT;
@@ -157,6 +204,19 @@ function tokenize(text: string): Word[] {
       return { text: token.replace(/\*/g, ""), accent };
     })
     .filter((word) => word.text.length > 0);
+}
+
+/** Honours explicit newlines as hard breaks, then word-wraps each segment. */
+function layout(
+  ctx: SKRSContext2D,
+  raw: string,
+  maxWidth: number,
+  size: number,
+  family: string,
+): Word[][] {
+  return raw
+    .split("\n")
+    .flatMap((segment) => wrap(ctx, tokenize(segment), maxWidth, size, family));
 }
 
 function wrap(

@@ -7,9 +7,8 @@ import type { Script, Topic } from "./types.js";
 
 const SCHEMA = {
   type: "OBJECT",
-  required: ["hook", "slides", "caption"],
+  required: ["slides", "caption"],
   properties: {
-    hook: { type: "STRING" },
     slides: {
       type: "ARRAY",
       items: {
@@ -63,7 +62,6 @@ function normalise(script: Script): Script {
   }
 
   return {
-    hook: collapse(script.hook),
     slides,
     // Emphasis markers are a rendering instruction; the Telegram caption is plain text.
     caption: collapseParagraphs(script.caption).replace(/\*/g, ""),

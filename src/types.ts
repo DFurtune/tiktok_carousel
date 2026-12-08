@@ -16,7 +16,6 @@ export interface Slide {
 }
 
 export interface Script {
-  hook: string;
   slides: Slide[];
   caption: string;
 }

@@ -31,6 +31,21 @@ export const ACCENT = "#e12b20";
 export const MIN_SLIDES = 7;
 export const MAX_SLIDES = 9;
 
+export const CTA_BLUR_PX = 26;
+
+/**
+ * Closing slide copy. Kept in code rather than generated: the call to action is branding,
+ * it must not drift per topic, and the model has no business inventing claims about the feed.
+ * Each line stays literally true — an algorithmic feed genuinely does not guarantee a second
+ * impression, whereas "you will never see this channel again" would simply be false.
+ */
+export const CTA_TEXTS = [
+  "Алгоритм може більше не показати цей канал.\nПідпишись, щоб *не загубити*.",
+  "Завтра цієї історії не буде у твоїй стрічці.\n*Підпишись.*",
+  "Стрічка не гарантує, що ти побачиш нас удруге.\nПідпишись, щоб *не втратити*.",
+  "Наступна історія — завтра.\nБез підписки стрічка її *не покаже*.",
+];
+
 // Queue top-up: when fewer than this many topics are pending, ask for REFILL_COUNT more.
 export const REFILL_THRESHOLD = 3;
 export const REFILL_COUNT = 5;
