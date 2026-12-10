@@ -92,7 +92,8 @@
   angle: "How Dr. John Snow traced a deadly cholera outbreak to a single water pump handle, founding modern epidemiology."
   era: "London, England, 1854"
   style: "Victorian gaslit cobblestone street, dark cast-iron water pump, wet asphalt reflections, muted earth tones, sharp architectural detail"
-  status: pending
+  status: done
+  published: 2026-12-10
 
 - id: beach-pneumatic-transit
   title: "Пневматичне метро Альфреда Біча"
