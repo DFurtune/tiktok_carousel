@@ -100,7 +100,8 @@
   angle: "An inventor secretly built New York City's first underground subway powered entirely by air pressure."
   era: "New York, USA, 1870"
   style: "Subterranean vaulted brick tunnel, ornate brass-trimmed wooden passenger car, warm tungsten lantern lighting, damp masonry textures"
-  status: pending
+  status: done
+  published: 2026-12-11
 
 - id: dutch-tulip-mania
   title: "Тюльпаноманія в Нідерландах"
