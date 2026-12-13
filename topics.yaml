@@ -116,11 +116,47 @@
   angle: "The excavation of an Anglo-Saxon royal burial ship that completely reshaped historians' understanding of early medieval Britain."
   era: "Suffolk, England, 1939"
   style: "Archaeological earth trench, glinting gold and garnet Anglo-Saxon helmet fragments, damp dark soil, overcast countryside daylight"
-  status: pending
+  status: done
+  published: 2026-12-13
 
 - id: star-dust-flight-disappearance
   title: "Таємниця рейсу Star Dust"
   angle: "A British airliner vanished over the Andes after transmitting a cryptic Morse code signal, remaining unsolved until glacial ice revealed the wreckage decades later."
   era: "Andes Mountains, South America, 1947"
   style: "Jagged mountain peak ridge, gleaming aluminium aircraft debris embedded in blue glacier ice, stark sunlight, razor-sharp focus"
+  status: pending
+
+- id: transatlantic-telegraph-cable
+  title: "Перший трансатлантичний телеграфний кабель"
+  angle: "How an ambitious merchant spent nine years, millions of dollars, and endured multiple catastrophic oceanic failures to physically link Europe and North America by cable."
+  era: "Atlantic Ocean, 1857 to 1866"
+  style: "Deep Atlantic ocean surface, weathered iron steamships, heavy brass telegraph machinery, thick copper wire coils, cold muted blue lighting, sharp detailed surface textures"
+  status: pending
+
+- id: dead-sea-scrolls
+  title: "Манускрипти Мертвого моря"
+  angle: "A shepherd boy throwing a stone into a desert cliff cave accidentally discovered the oldest surviving biblical manuscripts in human history."
+  era: "Qumran Caves, West Bank, 1946 to 1947"
+  style: "Arid limestone desert caves, sunlit interior dust particles, ancient preserved parchment fragments, earthy brown palette, sharp micro-texture detail, dramatic natural directional light"
+  status: pending
+
+- id: ignaz-semmelweis
+  title: "Трагедія Ігнаца Земмельвейса"
+  angle: "A Hungarian doctor discovered that simple handwashing prevented fatal childbed fever, only to be ridiculed and destroyed by the 19th-century medical establishment."
+  era: "Vienna, Austria, 1840s to 1860s"
+  style: "Mid-19th century hospital ward, sterile white linen, polished mahogany furniture, brass medical instruments, dramatic chiaroscuro lighting, desaturated warm grey tones"
+  status: pending
+
+- id: great-emu-war
+  title: "Операція проти ему в Австралії"
+  angle: "The Australian military deployed soldiers armed with machine guns to stop twenty thousand crop-destroying emus, only to be outmaneuvered by the birds."
+  era: "Western Australia, November 1932"
+  style: "Sun-drenched Australian outback wheatfield, dusty amber lighting, 1930s military vehicles, detailed dry earth textures, high contrast daylight photography"
+  status: pending
+
+- id: hl-hunley
+  title: "Загадка підводного човна H. L. Hunley"
+  angle: "The world's first successful combat submarine sank its naval target and then vanished instantly into the ocean floor with its entire eight-man crew."
+  era: "Charleston, South Carolina, February 1864"
+  style: "Submerged iron submarine hull on silty ocean seabed, rusted rivets, hand-cranked propulsion shaft, deep teal marine lighting, crisp underwater texture"
   status: pending
