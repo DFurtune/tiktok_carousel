@@ -124,7 +124,8 @@
   angle: "A British airliner vanished over the Andes after transmitting a cryptic Morse code signal, remaining unsolved until glacial ice revealed the wreckage decades later."
   era: "Andes Mountains, South America, 1947"
   style: "Jagged mountain peak ridge, gleaming aluminium aircraft debris embedded in blue glacier ice, stark sunlight, razor-sharp focus"
-  status: pending
+  status: done
+  published: 2026-12-14
 
 - id: transatlantic-telegraph-cable
   title: "Перший трансатлантичний телеграфний кабель"
