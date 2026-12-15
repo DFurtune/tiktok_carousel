@@ -27,6 +27,11 @@ Spread these {count} topics across clearly different directions, at most two per
 FIELD RULES
 - id: short latin kebab-case slug, unique, no spaces, no Cyrillic. Example: lake-nyos
 - title: Ukrainian. The name of the event, place or person as a Ukrainian reader would know it.
+  It is printed in capitals on the first slide, so keep it to 2 to 4 words and 32 characters
+  at most. It is a label, not a sentence: no question, no verb promising content,
+  no final full stop.
+  Good: "Озеро Ніос", "Експедиція Франкліна", "Дівчата з радієм"
+  Bad: "Що сталося в Камеруні?", "Історія однієї трагедії"
 - angle: English. One line stating what makes this story worth telling.
 - era: English. Place and time, e.g. "Cameroon, August 1986".
 - style: English. A visual style suffix shared by every slide of this story: lighting, palette,

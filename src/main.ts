@@ -105,7 +105,7 @@ async function run(): Promise<void> {
   const backgrounds = await generateBackgrounds(topic, script, outDir);
   // Rotates by date so consecutive posts do not close with the same line.
   const cta = CTA_TEXTS[Number(day.replaceAll("-", "")) % CTA_TEXTS.length] ?? CTA_TEXTS[0]!;
-  const slides = await composeSlides(script, backgrounds, outDir, cta);
+  const slides = await composeSlides(script, backgrounds, outDir, cta, topic.title);
 
   writeFileSync(path.join(outDir, "caption.txt"), script.caption, "utf8");
 
@@ -113,7 +113,7 @@ async function run(): Promise<void> {
   if (dryRun) {
     console.log(`  skipped, slides are in ${outDir}`);
   } else {
-    await publish(day, topic.title, script.caption, slides);
+    await publish(topic.title, script.caption, slides);
     markDone(topic.id, day);
     console.log("  sent to Telegram");
   }

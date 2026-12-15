@@ -1,0 +1,43 @@
+import { writeFileSync } from "node:fs";
+import path from "node:path";
+
+import { createCanvas } from "@napi-rs/canvas";
+
+import { SLIDE_HEIGHT, SLIDE_WIDTH } from "./config.js";
+import type { Script } from "./types.js";
+
+// Shared by the offline render scripts, so layout and font coverage can be checked
+// without spending any API quota.
+export const FIXTURE_TITLE = "Цутому Ямагучі";
+
+export const FIXTURE: Script = {
+  slides: [
+    { n: 1, text: "У серпні *1945* року японський інженер був у відрядженні в Хіросімі.", image_prompt: "" },
+    { n: 2, text: "Вибух стався за *три кілометри* від нього.", image_prompt: "" },
+    { n: 3, text: "Наступного дня він сів на потяг і поїхав *додому* — у Наґасакі.", image_prompt: "" },
+    { n: 4, text: "Опіки, розірвані барабанні перетинки, *ніч у бомбосховищі*.", image_prompt: "" },
+    { n: 5, text: "9 серпня він доповідав начальнику про вибух, якому той *не вірив*.", image_prompt: "" },
+    { n: 6, text: "О *11:02* за вікном знову спалахнуло біле світло.", image_prompt: "" },
+    { n: 7, text: "Офіційно подвійним хібакуся його визнали лише у *2009* році.", image_prompt: "" },
+  ],
+  caption: [
+    "Перший абзац фікстури: місце, час і люди до того, як щось пішло не так.",
+    "Другий абзац: що саме сталося, з конкретикою, якій не було місця на слайдах.",
+    "Третій абзац: наслідки і те, що лишилося нез'ясованим.",
+  ].join("\n\n"),
+};
+
+export function syntheticBackground(index: number, outDir: string): string {
+  const canvas = createCanvas(SLIDE_WIDTH, SLIDE_HEIGHT);
+  const ctx = canvas.getContext("2d");
+  const gradient = ctx.createLinearGradient(0, 0, SLIDE_WIDTH, SLIDE_HEIGHT);
+  const hue = (index * 37) % 360;
+  gradient.addColorStop(0, `hsl(${hue}, 24%, 58%)`);
+  gradient.addColorStop(1, `hsl(${(hue + 40) % 360}, 28%, 22%)`);
+  ctx.fillStyle = gradient;
+  ctx.fillRect(0, 0, SLIDE_WIDTH, SLIDE_HEIGHT);
+
+  const file = path.join(outDir, `bg-${String(index).padStart(2, "0")}.png`);
+  writeFileSync(file, canvas.encodeSync("png"));
+  return file;
+}

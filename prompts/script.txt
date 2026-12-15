@@ -20,6 +20,8 @@ who or what this is about, where and roughly when. This is not a teaser and not 
 Up to 80 characters.
   Good: "У 1917 році фабрика в Нью-Джерсі найняла сотні молодих жінок."
   Bad:  "Ця історія змінить твоє уявлення про роботу." — says nothing about the subject.
+The title "{title}" is already printed above this line on the same slide, so do not spend the
+sentence repeating the name. Give the situation: where, when, and what it looked like.
 
 Slide 2 — THE HOOK. One hard piece of evidence that makes the story worth the next minute.
 Pick whichever the facts actually support: a number, a span of time, a cost, a physical

@@ -33,6 +33,7 @@ nvm use            # Node 22
 npm install
 
 npm run preview                      # layout on synthetic backgrounds, no API calls
+npm run slide1 -- --title="Озеро Ніос" --bg=build/2026-12-02__franklin/bg-01.png
 npm run generate -- --dry-run        # full cycle without sending to Telegram
 npm run generate -- --topic=franklin # a specific topic
 npm run generate                     # live run
@@ -46,7 +47,8 @@ does not spend Gemini quota twice. `--force` regenerates it.
 `topics.yaml` is the queue. The pipeline takes the first entry with `status: pending` and
 flips it to `done` after a successful delivery.
 
-`title` is Ukrainian and goes into the Telegram header. `angle`, `era` and `style` are English
+`title` is Ukrainian. It is printed on slide 1 and sent as the Telegram header, so it has to
+read as a label — short, naming the event, place or person. `angle`, `era` and `style` are English
 because they end up inside image prompts and FLUX mostly understands English. `style` keeps
 all slides of one story in a shared visual language; `era` is repeated into every image prompt
 to hold the period.
@@ -70,8 +72,9 @@ earliest, so an unwanted line can be deleted from `topics.yaml` after the Telegr
 The first three slides each do a different job, and the prompt keeps them separate because
 collapsing them is the usual way a carousel loses its audience:
 
-1. **Context** — names the subject plainly. After this slide alone the reader knows who or
-   what the story is about, where and roughly when. Not a teaser.
+1. **Context** — carries the topic title as a red kicker above the text, then names the
+   situation: where, when and what it looked like. After this slide alone the reader knows
+   what the story is about. Not a teaser.
 2. **Hook** — one hard piece of evidence: a number, a duration, a cost, a physical detail, or
    an outcome that contradicts what the reader just assumed. An adjective is not a hook.
 3. **The turn** — states what does not add up, opening a question the rest of the carousel
@@ -164,6 +167,11 @@ photography the slides are photorealistic reconstructions, never period artwork.
 
 **Emphasis via `*asterisks*`.** The model marks one to three key words per slide and the
 renderer draws them in red. Without it the text reads as a flat grey wall.
+
+**The slide-1 title is the topic title, not a second generated one.** It is already written,
+already Ukrainian and already the Telegram header, so reusing it means the slide and the
+message can never disagree — and the headline stays under direct editorial control: editing
+`topics.yaml` edits what appears on the slide.
 
 **The blurred background is overdrawn past the frame.** A blur samples beyond its source, so
 drawing the image at exact frame size fades the border to transparent. `drawCover` scales up

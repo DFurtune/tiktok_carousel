@@ -9,6 +9,7 @@
   "scripts": {
     "generate": "tsx --env-file-if-exists=.env src/main.ts",
     "preview": "tsx src/preview.ts",
+    "slide1": "tsx src/slide1.ts",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

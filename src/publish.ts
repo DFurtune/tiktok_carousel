@@ -110,13 +110,8 @@ export async function sendSlides(files: string[]): Promise<void> {
   }
 }
 
-export async function publish(
-  day: string,
-  title: string,
-  caption: string,
-  slides: string[],
-): Promise<void> {
-  await sendMessage(`📌 ${day} — ${title}\n${slides.length} слайдів`);
+export async function publish(title: string, caption: string, slides: string[]): Promise<void> {
+  await sendMessage(title);
   await sendSlides(slides);
   // Caption last so it sits at the bottom of the channel, ready to copy on a phone.
   await sendMessage(caption);
