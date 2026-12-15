@@ -25,6 +25,25 @@ const SCHEMA = {
   },
 };
 
+const ADAPT_SCHEMA = {
+  type: "OBJECT",
+  required: ["slides", "caption"],
+  properties: {
+    slides: {
+      type: "ARRAY",
+      items: {
+        type: "OBJECT",
+        required: ["n", "text"],
+        properties: {
+          n: { type: "INTEGER" },
+          text: { type: "STRING" },
+        },
+      },
+    },
+    caption: { type: "STRING" },
+  },
+};
+
 function fill(template: string, values: Record<string, string>): string {
   return template.replace(/\{(\w+)\}/g, (match, key: string) => values[key] ?? match);
 }
@@ -43,10 +62,38 @@ export async function writeScript(topic: Topic): Promise<Script> {
   return normalise(script);
 }
 
-/**
- * The model routinely overshoots the stated character limits and sometimes mis-numbers
- * slides, so length and ordering are enforced in code rather than trusted to the prompt.
- */
+export async function adaptScript(topic: Topic, source: Script): Promise<Script> {
+  const template = readFileSync(path.join(PROMPTS_DIR, "script-en.txt"), "utf8");
+  const prompt = fill(template, {
+    title: topic.title_en ?? topic.title,
+    era: topic.era,
+    source: [
+      ...source.slides.map((s) => `${s.n}. ${s.text}`),
+      "",
+      "CAPTION:",
+      source.caption,
+    ].join("\n"),
+  });
+
+  const adapted = await generateJson<{ slides: Array<{ n: number; text: string }>; caption: string }>(
+    TEXT_MODELS,
+    prompt,
+    ADAPT_SCHEMA,
+    0.7,
+  );
+
+  const byNumber = new Map(
+    adapted.slides.filter((s) => s.text?.trim()).map((s) => [s.n, collapse(s.text)]),
+  );
+  const slides = source.slides.map((slide) => {
+    const text = byNumber.get(slide.n);
+    if (!text) throw new Error(`English adaptation is missing slide ${slide.n}`);
+    return { n: slide.n, text, image_prompt: slide.image_prompt };
+  });
+
+  return { slides, caption: collapseParagraphs(adapted.caption).replace(/\*/g, "") };
+}
+
 function normalise(script: Script): Script {
   const slides = script.slides
     .filter((s) => s.text?.trim() && s.image_prompt?.trim())
@@ -63,7 +110,6 @@ function normalise(script: Script): Script {
 
   return {
     slides,
-    // Emphasis markers are a rendering instruction; the Telegram caption is plain text.
     caption: collapseParagraphs(script.caption).replace(/\*/g, ""),
   };
 }
@@ -72,11 +118,6 @@ function collapse(value: string): string {
   return value.replace(/\s+/g, " ").trim();
 }
 
-/**
- * Same tidy-up as collapse(), but paragraph breaks survive — the caption is multi-paragraph
- * prose, and a blanket \s+ collapse would fuse it into one block.
- * Splits on any run of newlines because the model is inconsistent about using one or two.
- */
 function collapseParagraphs(value: string): string {
   return value
     .split(/\n+/)

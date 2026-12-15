@@ -1,4 +1,4 @@
-import { writeFileSync } from "node:fs";
+import { existsSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
 
 import {
@@ -15,13 +15,9 @@ import type { Script, Topic } from "./types.js";
 
 const CONCURRENCY = 3;
 
-/** The daily neuron allowance does not come back within a run, so there is nothing to retry. */
 export class QuotaExhaustedError extends Error {}
 
 export function buildPrompt(topic: Topic, imagePrompt: string): string {
-  // topic.era is repeated here on purpose — the style suffix alone does not anchor the period.
-  // The era leads the prompt because diffusion models weight the opening clause most
-  // heavily; further back it loses to the scene and clothing drifts to the present day.
   return [
     `${IMAGE_PROMPT_PREFIX} ${topic.era}.`,
     `Scene: ${imagePrompt}.`,
@@ -34,6 +30,7 @@ export async function generateBackgrounds(
   topic: Topic,
   script: Script,
   outDir: string,
+  force = false,
 ): Promise<string[]> {
   const jobs = script.slides.map((slide) => ({
     slide,
@@ -42,8 +39,6 @@ export async function generateBackgrounds(
 
   const results: string[] = new Array(jobs.length);
   let cursor = 0;
-  // Shared across workers: once the daily allowance is gone, the remaining slides
-  // cannot succeed either, so the other workers stop instead of grinding through them.
   let exhausted: QuotaExhaustedError | null = null;
 
   async function worker(): Promise<void> {
@@ -51,6 +46,11 @@ export async function generateBackgrounds(
       const index = cursor++;
       const job = jobs[index];
       if (!job) return;
+      if (!force && existsSync(job.file) && statSync(job.file).size > 0) {
+        results[index] = job.file;
+        console.log(`  [img] slide ${job.slide.n} -> ${path.basename(job.file)} (cached)`);
+        continue;
+      }
       try {
         const buffer = await fetchImage(buildPrompt(topic, job.slide.image_prompt));
         writeFileSync(job.file, buffer);
@@ -71,11 +71,6 @@ export async function generateBackgrounds(
   return results;
 }
 
-/**
- * Cloudflare FLUX is the default because every Gemini image model reports
- * `limit: 0` on the free tier — image generation there is billing-only.
- * Gemini stays reachable via IMAGE_PROVIDER=gemini for a paid project.
- */
 async function fetchImage(prompt: string): Promise<Buffer> {
   const providers =
     IMAGE_PROVIDER === "gemini" ? [geminiImage, cloudflareImage] : [cloudflareImage, geminiImage];
@@ -138,8 +133,6 @@ const geminiImage: Provider = Object.assign(
   (prompt: string): Promise<Buffer> => generateImage(IMAGE_MODEL, prompt),
   {
     label: `Gemini ${IMAGE_MODEL}`,
-    // Opt-in only. Gemini image models report `limit: 0` without billing, so leaving this
-    // as an automatic fallback just adds four doomed retries to every failed image.
     available: () => IMAGE_PROVIDER === "gemini" && hasEnv("GEMINI_API_KEY"),
   },
 );

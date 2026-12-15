@@ -10,13 +10,6 @@ function api(method: string): string {
 const ATTEMPTS = 4;
 const RETRYABLE = new Set([420, 429, 500, 502, 503, 504]);
 
-/**
- * Publishing is the last step and the only one that has already spent image quota, so a
- * transient blip here is the most expensive failure in the pipeline. The slide upload is a
- * single multipart request of several megabytes, which is exactly what a flaky runner link
- * drops — and a dropped connection rejects fetch outright, with no status to inspect.
- * Retries cover that and 5xx; a 4xx other than rate limiting is a real rejection, so it stops.
- */
 async function call(
   method: string,
   body: () => string | FormData,
@@ -47,17 +40,15 @@ function sleep(ms: number): Promise<void> {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
-// Telegram rejects anything past 4096 characters. Splitting here is cheap insurance against
-// an over-long caption failing the run after the images have already been paid for.
 const MAX_MESSAGE = 4000;
 
-export async function sendMessage(text: string): Promise<void> {
+export async function sendMessage(text: string, chatId: string): Promise<void> {
   for (const chunk of splitMessage(text)) {
     await call(
       "sendMessage",
       () =>
         JSON.stringify({
-          chat_id: requireEnv("TG_CHAT_ID"),
+          chat_id: chatId,
           text: chunk,
           disable_web_page_preview: true,
         }),
@@ -66,7 +57,6 @@ export async function sendMessage(text: string): Promise<void> {
   }
 }
 
-/** Splits on paragraph boundaries so a long caption never breaks mid-sentence. */
 function splitMessage(text: string): string[] {
   if (text.length <= MAX_MESSAGE) return [text];
 
@@ -84,11 +74,7 @@ function splitMessage(text: string): string[] {
   return chunks;
 }
 
-/**
- * Slides go as documents, never as photos: sendPhoto re-encodes to lossy JPEG and
- * downscales past ~1280px, which visibly degrades the text baked into the slide.
- */
-export async function sendSlides(files: string[]): Promise<void> {
+export async function sendSlides(files: string[], chatId: string): Promise<void> {
   for (let start = 0; start < files.length; start += 10) {
     const chunk = files.slice(start, start + 10);
     const loaded = await Promise.all(
@@ -96,11 +82,9 @@ export async function sendSlides(files: string[]): Promise<void> {
     );
     const media = loaded.map((_, i) => ({ type: "document", media: `attach://file${i}` }));
 
-    // Rebuilt per attempt: a FormData carrying Blobs is consumed by the first fetch,
-    // so reusing the same instance would retry with an empty body.
     await call("sendMediaGroup", () => {
       const form = new FormData();
-      form.append("chat_id", requireEnv("TG_CHAT_ID"));
+      form.append("chat_id", chatId);
       form.append("media", JSON.stringify(media));
       for (const [i, { name, bytes }] of loaded.entries()) {
         form.append(`file${i}`, new Blob([bytes], { type: "image/png" }), name);
@@ -110,9 +94,13 @@ export async function sendSlides(files: string[]): Promise<void> {
   }
 }
 
-export async function publish(title: string, caption: string, slides: string[]): Promise<void> {
-  await sendMessage(title);
-  await sendSlides(slides);
-  // Caption last so it sits at the bottom of the channel, ready to copy on a phone.
-  await sendMessage(caption);
+export async function publish(
+  title: string,
+  caption: string,
+  slides: string[],
+  chatId: string,
+): Promise<void> {
+  await sendMessage(title, chatId);
+  await sendSlides(slides, chatId);
+  await sendMessage(caption, chatId);
 }

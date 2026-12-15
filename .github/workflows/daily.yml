@@ -42,6 +42,7 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
           TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
+          TG_CHAT_ID_EN: ${{ secrets.TG_CHAT_ID_EN }}
           CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
           CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
         run: npm run generate -- ${{ inputs.topic && format('--topic={0}', inputs.topic) || '' }}
@@ -61,7 +62,7 @@ jobs:
       # so alerting on it would train the channel to be ignored. A manual run has no
       # github.event.schedule, so it always reports.
       - name: Report failure to Telegram
-        if: failure() && github.event.schedule != '43 10 * * *' && github.event.schedule != '23 11 * * *'
+        if: failure() && github.event.schedule != '3 4 * * *' && github.event.schedule != '3 5 * * *'
         env:
           TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
           TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}

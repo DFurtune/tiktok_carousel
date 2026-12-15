@@ -12,10 +12,6 @@ export function countPending(): number {
   return loadTopics().filter((t) => t.status === "pending").length;
 }
 
-/**
- * Appends raw YAML text instead of re-serialising the parsed document, so the header
- * comments explaining each field survive every top-up.
- */
 export function appendTopics(topics: Topic[]): void {
   if (topics.length === 0) return;
   const block = topics
@@ -23,6 +19,7 @@ export function appendTopics(topics: Topic[]): void {
       [
         `- id: ${t.id}`,
         `  title: ${quote(t.title)}`,
+        `  title_en: ${quote(t.title_en ?? t.title)}`,
         `  angle: ${quote(t.angle)}`,
         `  era: ${quote(t.era)}`,
         `  style: ${quote(t.style)}`,
@@ -49,10 +46,6 @@ export function pickTopic(explicitId?: string): Topic {
   return next;
 }
 
-/**
- * Rewrites only the status line of one topic instead of re-serialising the file,
- * so comments and formatting in topics.yaml survive.
- */
 export function markDone(id: string, day: string): void {
   const lines = readFileSync(TOPICS_FILE, "utf8").split("\n");
   let inTopic = false;
@@ -62,7 +55,8 @@ export function markDone(id: string, day: string): void {
     if (/^\s*-\s+id:\s*/.test(line)) {
       inTopic = line.replace(/^\s*-\s+id:\s*/, "").trim() === id;
     } else if (inTopic && /^\s*status:\s*/.test(line)) {
-      lines.splice(i, 1, line.replace(/status:\s*\S+/, "status: done"), `  published: ${day}`);
+      const stale = /^\s*published:/.test(lines[i + 1] ?? "") ? 2 : 1;
+      lines.splice(i, stale, line.replace(/status:\s*\S+/, "status: done"), `  published: ${day}`);
       changed = true;
       break;
     }
@@ -71,10 +65,6 @@ export function markDone(id: string, day: string): void {
   writeFileSync(TOPICS_FILE, lines.join("\n"), "utf8");
 }
 
-/**
- * Publishing to Telegram is not idempotent, so the retry slots later in the day must be able
- * to tell that the post already went out. The queue file doubles as that record.
- */
 export function publishedToday(day: string): Topic | undefined {
   return loadTopics().find((t) => t.published === day);
 }

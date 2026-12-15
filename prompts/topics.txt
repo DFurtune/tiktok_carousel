@@ -32,6 +32,9 @@ FIELD RULES
   no final full stop.
   Good: "Озеро Ніос", "Експедиція Франкліна", "Дівчата з радієм"
   Bad: "Що сталося в Камеруні?", "Історія однієї трагедії"
+- title_en: the same name in English, under the same rules. Use the established English name
+  of the event, place or person, not a translation of the Ukrainian wording.
+  Example: "Озеро Ніос" -> "Lake Nyos", "Дівчата з радієм" -> "The Radium Girls"
 - angle: English. One line stating what makes this story worth telling.
 - era: English. Place and time, e.g. "Cameroon, August 1986".
 - style: English. A visual style suffix shared by every slide of this story: lighting, palette,

@@ -1,18 +1,28 @@
 # tiktok_carousel
 
-Generates documentary carousels for a Ukrainian-language TikTok channel. Every day it takes
-the next topic from `topics.yaml`, writes the script, generates the backgrounds, composes the
-slides and delivers the finished set to a private Telegram channel. Posting to TikTok is
-manual — the Content Posting API locks unaudited clients to private visibility.
+Generates documentary carousels for a Ukrainian and an English TikTok channel. Every day it
+takes the next topic from `topics.yaml`, writes the script, generates the backgrounds,
+composes both editions and delivers each to its own private Telegram channel. Posting to
+TikTok is manual — the Content Posting API locks unaudited clients to private visibility.
 
 ## How it works
 
 ```
-topics.yaml → script (Gemini) → backgrounds (Cloudflare FLUX) → slides (canvas) → Telegram
+                          ┌→ uk slides (canvas) → Telegram uk
+topics.yaml → script (Gemini) ─┤
+              ↓           └→ en slides (canvas) → Telegram en
+     backgrounds (Cloudflare FLUX)   ← shared by both editions
 ```
 
-Each run writes `build/<date>__<topic-id>/` containing `01.png…09.png`, `caption.txt`
-and `script.json`.
+Each run writes `build/<date>__<topic-id>/`:
+
+```
+bg-01.png … bg-08.png     shared backgrounds
+script.json               Ukrainian
+script.en.json            English
+uk/01.png … 09.png + caption.txt
+en/01.png … 09.png + caption.txt
+```
 
 ## Secrets
 
@@ -21,6 +31,7 @@ and `script.json`.
 | `GEMINI_API_KEY` | yes | aistudio.google.com |
 | `TG_BOT_TOKEN` | yes | @BotFather |
 | `TG_CHAT_ID` | yes | `getUpdates` after posting in the channel, looks like `-100…` |
+| `TG_CHAT_ID_EN` | yes | the same, for the English channel; add the same bot as admin |
 | `CF_ACCOUNT_ID` | yes | Cloudflare dashboard → Compute (Workers) → Account details |
 | `CF_API_TOKEN` | yes | Cloudflare → API tokens → `Workers AI` template |
 
@@ -36,19 +47,23 @@ npm run preview                      # layout on synthetic backgrounds, no API c
 npm run slide1 -- --title="Озеро Ніос" --bg=build/2026-12-02__franklin/bg-01.png
 npm run generate -- --dry-run        # full cycle without sending to Telegram
 npm run generate -- --topic=franklin # a specific topic
+npm run generate -- --lang=en        # one edition only
 npm run generate                     # live run
 ```
 
-If `script.json` already exists for today's topic it is reused, so a rerun after a failure
-does not spend Gemini quota twice. `--force` regenerates it.
+Everything a run produces is cached in its build directory — `script.json`, `script.en.json`
+and the backgrounds. A rerun reuses all of it, so a failure halfway through costs nothing to
+recover from and `--lang=en` re-sends an edition without spending a single neuron. `--force`
+regenerates the lot.
 
 ## Topics
 
 `topics.yaml` is the queue. The pipeline takes the first entry with `status: pending` and
 flips it to `done` after a successful delivery.
 
-`title` is Ukrainian. It is printed on slide 1 and sent as the Telegram header, so it has to
-read as a label — short, naming the event, place or person. `angle`, `era` and `style` are English
+`title` and `title_en` are the headlines: each is printed on slide 1 of its edition and sent
+as that channel's Telegram header, so both have to read as a label — short, naming the event,
+place or person. `angle`, `era` and `style` are English
 because they end up inside image prompts and FLUX mostly understands English. `style` keeps
 all slides of one story in a shared visual language; `era` is repeated into every image prompt
 to hold the period.
@@ -88,6 +103,30 @@ Its background is slide 1's image, blurred — it bookends the story and spends 
 quota. The copy rotates by date across `CTA_TEXTS`, and each line stays literally true, since
 an algorithmic feed genuinely does not guarantee a second impression.
 
+## Editions
+
+One topic produces two carousels, one per TikTok account. The backgrounds are the expensive
+part and they carry no language — the text is drawn on top of a finished frame — so they are
+generated once and both editions are composed over the same files. The English edition costs
+one extra Gemini call and nothing from the image quota.
+
+It is written as a second pass over the finished Ukrainian script rather than as an
+independent carousel. That is what keeps the image prompts identical, and therefore the
+backgrounds shareable; writing English from scratch would produce different prompts and
+double the only metered resource in the pipeline. The pass runs cooler than the first one
+(0.7 against 0.9) because it re-expresses settled facts instead of choosing an angle.
+
+Failure in the second pass does not fail the run: the Ukrainian images are already paid for,
+so that edition ships and the English one is skipped for the day. Running with `--lang=en`
+alone removes that safety net, because then there is no other edition to fall back to.
+
+`published` is written as soon as the **first** edition lands, not after the last. Telegram
+publishing is not idempotent, and a topic left pending after a partial delivery would be
+posted again by the next retry slot. The cost of that choice is the reverse case: if the
+English send fails after the Ukrainian one succeeded, the day is marked done and the English
+edition has to be re-sent by hand with `--topic=<id> --lang=en`, which is free because every
+stage is cached.
+
 ## Schedule and retries
 
 The workflow runs at three times a day, roughly forty minutes apart. The extra slots exist
@@ -111,7 +150,10 @@ ignored.
 | Service | Free allowance | One run costs | Resets |
 |---|---|---|---|
 | Cloudflare Workers AI | 10,000 neurons/day | roughly 1,200–2,000 (8 images at 8 steps) | 00:00 UTC |
-| Gemini text | per-minute and per-day request limits | 1–2 requests | rolling |
+| Gemini text | per-minute and per-day request limits | 2–3 requests | rolling |
+
+Adding the English edition did not move the first row. Both editions draw their text over the
+same eight backgrounds, so the only extra cost is one Gemini call.
 
 The per-image cost is wider than the published step price suggests, because processed tiles
 are billed on top of diffusion steps. Measured against the dashboard, eight slides land
@@ -167,6 +209,10 @@ photography the slides are photorealistic reconstructions, never period artwork.
 
 **Emphasis via `*asterisks*`.** The model marks one to three key words per slide and the
 renderer draws them in red. Without it the text reads as a flat grey wall.
+
+**Backgrounds already on disk are never regenerated.** Neurons are the only metered resource
+in the pipeline, so the cache is what makes a rerun after a mid-pipeline failure, and a manual
+re-send of one edition, cost nothing.
 
 **The slide-1 title is the topic title, not a second generated one.** It is already written,
 already Ukrainian and already the Telegram header, so reusing it means the slide and the

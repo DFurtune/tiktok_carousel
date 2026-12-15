@@ -13,10 +13,11 @@ const SCHEMA = {
       type: "ARRAY",
       items: {
         type: "OBJECT",
-        required: ["id", "title", "angle", "era", "style"],
+        required: ["id", "title", "title_en", "angle", "era", "style"],
         properties: {
           id: { type: "STRING" },
           title: { type: "STRING" },
+          title_en: { type: "STRING" },
           angle: { type: "STRING" },
           era: { type: "STRING" },
           style: { type: "STRING" },
@@ -44,13 +45,12 @@ export async function proposeTopics(existing: Topic[]): Promise<Topic[]> {
 
   for (const candidate of result.topics) {
     const id = slugify(candidate.id || candidate.title);
-    // The model occasionally returns a duplicate slug or re-proposes a used topic
-    // under a different wording, so uniqueness is enforced here rather than in the prompt.
     if (!id || taken.has(id)) continue;
     taken.add(id);
     fresh.push({
       id,
       title: candidate.title.trim(),
+      title_en: candidate.title_en?.trim() || candidate.title.trim(),
       angle: candidate.angle.trim(),
       era: candidate.era.trim(),
       style: candidate.style.trim(),

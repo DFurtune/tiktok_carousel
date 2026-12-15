@@ -26,8 +26,6 @@ interface Word {
 
 let fontsReady = false;
 
-// Fonts ship in the repo rather than coming from the OS, so local renders and CI renders
-// are byte-identical instead of silently picking different system faces.
 function registerFonts(): void {
   if (fontsReady) return;
   GlobalFonts.registerFromPath(path.join(FONTS_DIR, "Montserrat-Bold.ttf"), BOLD);
@@ -48,14 +46,10 @@ export async function composeSlides(
   for (const slide of script.slides) {
     const background = backgrounds[slide.n - 1];
     if (!background) throw new Error(`No background generated for slide ${slide.n}`);
-    // The title rides on slide 1 only: it names the story before the context sentence
-    // has to, which is what makes the carousel readable from the thumbnail alone.
     const style: SlideStyle = slide.n === 1 ? { centred: true, title } : { centred: false };
     files.push(await renderSlide(outDir, slide.n, total, background, slide.text, style));
   }
 
-  // The closing slide reuses the context image from slide 1, blurred: it bookends the story
-  // and spends no extra image quota.
   const cover = backgrounds[0];
   if (!cover) throw new Error("No background to build the closing slide from");
   files.push(
@@ -72,9 +66,7 @@ export async function composeSlides(
 export interface SlideStyle {
   centred: boolean;
   blur?: number;
-  /** Starting font size before the fit-to-box shrink loop. */
   size?: number;
-  /** Headline drawn above the text, in the accent colour. */
   title?: string;
 }
 
@@ -101,14 +93,11 @@ export async function renderSlide(
   return file;
 }
 
-/** Scales the background to fill the frame and centre-crops the overflow. */
 function drawCover(
   ctx: SKRSContext2D,
   image: Awaited<ReturnType<typeof loadImage>>,
   blur?: number,
 ): void {
-  // Overdraw past the edges: a blur samples beyond the source and would otherwise
-  // fade the frame border to transparent.
   const bleed = blur ? blur * 3 : 0;
   const scale = Math.max(
     (SLIDE_WIDTH + bleed * 2) / image.width,
@@ -122,7 +111,6 @@ function drawCover(
   ctx.filter = "none";
 }
 
-/** Dark gradient behind the text. Without it, light backgrounds swallow white type. */
 function drawScrim(ctx: SKRSContext2D, centred: boolean): void {
   if (centred) {
     const radial = ctx.createLinearGradient(0, 0, 0, SLIDE_HEIGHT);
@@ -177,7 +165,6 @@ function drawText(ctx: SKRSContext2D, raw: string, style: SlideStyle): void {
   ctx.shadowOffsetY = 0;
 }
 
-/** Caps the headline at two lines — a third one squeezes the context sentence off balance. */
 function fitTitle(
   ctx: SKRSContext2D,
   raw: string,
@@ -217,7 +204,6 @@ function drawLines(
   });
 }
 
-/** A short red rule above the text block — it anchors the eye and ties the slides together. */
 function drawAccentBar(ctx: SKRSContext2D, y: number, centred: boolean): void {
   ctx.fillStyle = ACCENT;
   const x = centred ? (SLIDE_WIDTH - BAR_WIDTH) / 2 : SIDE_PADDING;
@@ -232,19 +218,19 @@ function drawCounter(ctx: SKRSContext2D, current: number, total: number): void {
   ctx.textAlign = "left";
 }
 
-/** Splits `*марковані*` words out of the line so they can be drawn in the accent colour. */
 function tokenize(text: string): Word[] {
+  let open = false;
   return text
     .split(/\s+/)
     .filter(Boolean)
     .map((token) => {
-      const accent = token.includes("*");
+      const accent = open || token.startsWith("*");
+      if ((token.match(/\*/g) ?? []).length % 2 === 1) open = !open;
       return { text: token.replace(/\*/g, ""), accent };
     })
     .filter((word) => word.text.length > 0);
 }
 
-/** Honours explicit newlines as hard breaks, then word-wraps each segment. */
 function layout(
   ctx: SKRSContext2D,
   raw: string,
@@ -281,8 +267,6 @@ function wrap(
   return lines;
 }
 
-/** Words are measured individually because they are also drawn individually — measuring the
- *  joined string instead would drift against the per-word x advance and offset centred lines. */
 function lineWidth(ctx: SKRSContext2D, line: Word[]): number {
   const space = ctx.measureText(" ").width;
   const words = line.reduce((sum, w) => sum + ctx.measureText(w.text).width, 0);
