@@ -168,7 +168,8 @@
   angle: "A Hungarian doctor discovered that simple handwashing prevented fatal childbed fever, only to be ridiculed and destroyed by the 19th-century medical establishment."
   era: "Vienna, Austria, 1840s to 1860s"
   style: "Mid-19th century hospital ward, sterile white linen, polished mahogany furniture, brass medical instruments, dramatic chiaroscuro lighting, desaturated warm grey tones"
-  status: pending
+  status: done
+  published: 2026-12-17
 
 - id: great-emu-war
   title: "Операція проти ему в Австралії"
