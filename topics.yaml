@@ -177,7 +177,8 @@
   angle: "The Australian military deployed soldiers armed with machine guns to stop twenty thousand crop-destroying emus, only to be outmaneuvered by the birds."
   era: "Western Australia, November 1932"
   style: "Sun-drenched Australian outback wheatfield, dusty amber lighting, 1930s military vehicles, detailed dry earth textures, high contrast daylight photography"
-  status: pending
+  status: done
+  published: 2026-12-18
 
 - id: hl-hunley
   title: "Загадка підводного човна H. L. Hunley"
@@ -185,4 +186,44 @@
   angle: "The world's first successful combat submarine sank its naval target and then vanished instantly into the ocean floor with its entire eight-man crew."
   era: "Charleston, South Carolina, February 1864"
   style: "Submerged iron submarine hull on silty ocean seabed, rusted rivets, hand-cranked propulsion shaft, deep teal marine lighting, crisp underwater texture"
+  status: pending
+
+- id: dancing-plague-1518
+  title: "Танцювальна епідемія 1518 року"
+  title_en: "Dancing Plague of 1518"
+  angle: "Hundreds of people danced uncontrollably for days until collapse, triggering a medieval medical emergency with no clear biological explanation."
+  era: "Strasbourg, Holy Roman Empire, July 1518"
+  style: "16th-century medieval square setting, muted earth tones, warm natural sunlight, sharp detailed stone architecture, crisp textures of linen clothing and cobblestones"
+  status: pending
+
+- id: flannan-isles-lighthouse
+  title: "Маяк островів Фланнан"
+  title_en: "Flannan Isles Lighthouse"
+  angle: "Three lighthouse keepers vanished without a trace from an isolated rock, leaving behind a locked station and undisturbed equipment."
+  era: "Flannan Isles, Scotland, December 1900"
+  style: "1900 early photograph style, cold North Sea daylight, wet slate rock textures, dark granite walls, high contrast oceanic light"
+  status: pending
+
+- id: lascaux-cave
+  title: "Печера Ласко"
+  title_en: "Lascaux Cave"
+  angle: "Four teenagers searching for a lost dog stumbled into a hidden subterranean gallery filled with thousands of prehistoric cave paintings."
+  era: "Dordogne, France, September 1940"
+  style: "Subterranean limestone cave interior, warm lantern glow, high contrast directional light, sharp detail on damp rough rock face and mineral formations"
+  status: pending
+
+- id: discovery-of-penicillin
+  title: "Відкриття пеніциліну"
+  title_en: "Discovery of Penicillin"
+  angle: "A contaminated petri dish left near an open window accidentally led to the antibiotic revolution that saved millions of lives."
+  era: "London, England, September 1928"
+  style: "1920s laboratory interior, cool ambient daylight through glass windows, sharp detail on glass petri dishes, dark wood desks, polished brass scientific instruments"
+  status: pending
+
+- id: brunelleschis-dome
+  title: "Купол Брунеллескі"
+  title_en: "Brunelleschi's Dome"
+  angle: "A Renaissance goldsmith solved an impossible engineering riddle to build the world's largest masonry dome without wooden scaffolding."
+  era: "Florence, Italy, 1420 to 1436"
+  style: "15th-century Florence architectural construction site, golden hour sunlight, crisp detailed terracotta tiles, weathered stone masonry, wooden timber beams, sharp photorealistic clarity"
   status: pending
