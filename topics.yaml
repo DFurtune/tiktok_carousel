@@ -186,7 +186,8 @@
   angle: "The world's first successful combat submarine sank its naval target and then vanished instantly into the ocean floor with its entire eight-man crew."
   era: "Charleston, South Carolina, February 1864"
   style: "Submerged iron submarine hull on silty ocean seabed, rusted rivets, hand-cranked propulsion shaft, deep teal marine lighting, crisp underwater texture"
-  status: pending
+  status: done
+  published: 2026-12-19
 
 - id: dancing-plague-1518
   title: "Танцювальна епідемія 1518 року"
