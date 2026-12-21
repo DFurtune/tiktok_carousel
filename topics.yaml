@@ -204,7 +204,8 @@
   angle: "Three lighthouse keepers vanished without a trace from an isolated rock, leaving behind a locked station and undisturbed equipment."
   era: "Flannan Isles, Scotland, December 1900"
   style: "1900 early photograph style, cold North Sea daylight, wet slate rock textures, dark granite walls, high contrast oceanic light"
-  status: pending
+  status: done
+  published: 2026-12-21
 
 - id: lascaux-cave
   title: "Печера Ласко"
