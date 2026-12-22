@@ -213,7 +213,8 @@
   angle: "Four teenagers searching for a lost dog stumbled into a hidden subterranean gallery filled with thousands of prehistoric cave paintings."
   era: "Dordogne, France, September 1940"
   style: "Subterranean limestone cave interior, warm lantern glow, high contrast directional light, sharp detail on damp rough rock face and mineral formations"
-  status: pending
+  status: done
+  published: 2026-12-22
 
 - id: discovery-of-penicillin
   title: "Відкриття пеніциліну"
