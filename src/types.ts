@@ -1,6 +1,6 @@
 export interface Topic {
   id: string;
-  title: string;
+  title_uk: string;
   title_en?: string;
   angle: string;
   era: string;

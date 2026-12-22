@@ -30,8 +30,8 @@ const outDir = values.dir ?? path.join(BUILD_DIR, "2026-12-02__franklin");
 const topic = pickTopic(values.topic ?? path.basename(outDir).split("__")[1]);
 const seconds = Number(values.seconds ?? TARGET_SECONDS);
 
-const scriptFile = path.join(outDir, "script.json");
-if (!existsSync(scriptFile)) throw new Error(`No script.json in ${outDir}`);
+const scriptFile = path.join(outDir, "script.uk.json");
+if (!existsSync(scriptFile)) throw new Error(`No script.uk.json in ${outDir}`);
 const script = JSON.parse(readFileSync(scriptFile, "utf8")) as Script;
 
 // Backgrounds stay at the root of the build: both editions are cut over the same images.
@@ -54,7 +54,7 @@ async function narrationFor(dir: string, produce: () => Promise<Narration>): Pro
 }
 
 const workDir = path.join(outDir, lang);
-console.log(`\n▶ ${topic.title} [${lang}] → ${workDir}\n`);
+console.log(`\n▶ ${topic.title_uk} [${lang}] → ${workDir}\n`);
 
 console.log("[1/3] narration");
 // The English voice-over is adapted from the Ukrainian one, so that one is built either way.

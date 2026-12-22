@@ -73,13 +73,13 @@ async function refillIfLow(): Promise<void> {
   }
 
   appendTopics(fresh);
-  const list = fresh.map((t) => `• ${t.title} — ${t.era}`).join("\n");
+  const list = fresh.map((t) => `• ${t.title_uk} — ${t.era}`).join("\n");
   console.log(`  appended ${fresh.length} topics to topics.yaml:\n${list}`);
   if (!dryRun) {
     await sendMessage(
       `🗂 Долито ${fresh.length} нових тем у чергу:\n\n${list}\n\n` +
         `Якщо якась не підходить — видали її рядок у topics.yaml до того, як вона вийде в ефір.`,
-      requireEnv("TG_CHAT_ID"),
+      requireEnv("TG_CHAT_ID_UK"),
     );
   }
 }
@@ -119,7 +119,7 @@ async function run(): Promise<void> {
   const day = new Date().toISOString().slice(0, 10);
   const already = values.topic ? undefined : publishedToday(day);
   if (already) {
-    console.log(`\n✓ ${already.title} already published on ${day}, nothing to do`);
+    console.log(`\n✓ ${already.title_uk} already published on ${day}, nothing to do`);
     return;
   }
 
@@ -131,13 +131,13 @@ async function run(): Promise<void> {
 
   const format = (values.format as Format | undefined) ?? formatFor(day);
 
-  console.log(`\n▶ ${topic.title} (${topic.id}) → ${outDir}`);
+  console.log(`\n▶ ${topic.title_uk} (${topic.id}) → ${outDir}`);
   console.log(`  format: ${format}`);
   console.log(`  editions: ${editions.map((e) => e.code).join(", ")}`);
   if (dryRun) console.log("  dry-run: Telegram publishing is disabled");
 
   console.log("\n[1/5] script");
-  const script = await cached(path.join(outDir, "script.json"), () => writeScript(topic));
+  const script = await cached(path.join(outDir, "script.uk.json"), () => writeScript(topic));
   logSlides(script);
 
   // Run on video days too: the caption posted beside the video comes out of this pass, and it
@@ -181,7 +181,7 @@ async function run(): Promise<void> {
     if (!text) continue;
     const dir = path.join(outDir, edition.code);
     mkdirSync(dir, { recursive: true });
-    const title = edition.code === "en" ? (topic.title_en ?? topic.title) : topic.title;
+    const title = edition.code === "en" ? (topic.title_en ?? topic.title_uk) : topic.title_uk;
     console.log(`  ${edition.code}: ${title}`);
 
     try {

@@ -26,7 +26,7 @@ export const MAX_SLIDES = 9;
 
 export const CTA_BLUR_PX = 26;
 
-export const CTA_TEXTS = [
+export const CTA_TEXTS_UK = [
   "Алгоритм може більше не показати цей канал.\nПідпишись, щоб *не загубити*.",
   "Завтра цієї історії не буде у твоїй стрічці.\n*Підпишись.*",
   "Стрічка не гарантує, що ти побачиш нас удруге.\nПідпишись, щоб *не втратити*.",
@@ -41,7 +41,7 @@ export const CTA_TEXTS_EN = [
 ];
 
 export const EDITIONS = [
-  { code: "uk", chatIdEnv: "TG_CHAT_ID", cta: CTA_TEXTS },
+  { code: "uk", chatIdEnv: "TG_CHAT_ID_UK", cta: CTA_TEXTS_UK },
   { code: "en", chatIdEnv: "TG_CHAT_ID_EN", cta: CTA_TEXTS_EN },
 ] as const;
 
@@ -58,7 +58,7 @@ export const TTS_VOICE = process.env.TTS_VOICE ?? "Charon";
  * Measured, not guessed: the same paragraph read by this voice with no style directive lands
  * at this rate. It turns a target duration into a word budget for the narration prompt.
  */
-export const WORDS_PER_MINUTE = 135;
+export const WORDS_PER_MINUTE_UK = 135;
 /** Measured the same way, on the English voice-over of the same story. */
 export const WORDS_PER_MINUTE_EN = 147;
 export const TARGET_SECONDS = 60;

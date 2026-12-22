@@ -21,7 +21,7 @@ Each run writes `build/<date>__<topic-id>/`:
 
 ```
 bg-01.png … bg-08.png     backgrounds, shared by both editions and both formats
-script.json               Ukrainian
+script.uk.json            Ukrainian
 script.en.json            English
 uk/ and en/               one directory per edition, holding either
   caption.txt               the Telegram body, always
@@ -44,12 +44,17 @@ deliberately uses no filter that needs libass or freetype, neither of which that
 |---|---|---|
 | `GEMINI_API_KEY` | yes | aistudio.google.com |
 | `TG_BOT_TOKEN` | yes | @BotFather |
-| `TG_CHAT_ID` | yes | `getUpdates` after posting in the channel, looks like `-100…` |
+| `TG_CHAT_ID_UK` | yes | `getUpdates` after posting in the channel, looks like `-100…` |
 | `TG_CHAT_ID_EN` | yes | the same, for the English channel; add the same bot as admin |
 | `CF_ACCOUNT_ID` | yes | Cloudflare dashboard → Compute (Workers) → Account details |
 | `CF_API_TOKEN` | yes | Cloudflare → API tokens → `Workers AI` template |
 
 Locally they live in `.env`; in CI they are repository secrets.
+
+Everything tied to one edition carries its language: `TG_CHAT_ID_UK` beside `TG_CHAT_ID_EN`,
+`CTA_TEXTS_UK` beside `CTA_TEXTS_EN`, `script.uk.json` beside `script.en.json`,
+`prompts/script-uk.txt` beside `prompts/script-en.txt`. Nothing is the unmarked default,
+because an unmarked default is what makes a second edition look bolted on.
 
 ## Running locally
 
@@ -79,7 +84,7 @@ spending a neuron or a speech request, and the ffmpeg stages can be iterated on 
 `topics.yaml` is the queue. The pipeline takes the first entry with `status: pending` and
 flips it to `done` after a successful delivery.
 
-`title` and `title_en` are the headlines: each is printed on slide 1 of its edition and sent
+`title_uk` and `title_en` are the headlines: each is printed on slide 1 of its edition and sent
 as that channel's Telegram header, so both have to read as a label — short, naming the event,
 place or person. `angle`, `era` and `style` are English
 because they end up inside image prompts and FLUX mostly understands English. `style` keeps
@@ -131,7 +136,7 @@ Slides 4 to N-1 advance that question; slide N resolves it or states what stays 
 A closing call-to-action slide is appended in code, not written by the model: it is branding,
 it must not drift per topic, and the model has no business inventing claims about the feed.
 Its background is slide 1's image, blurred — it bookends the story and spends no extra image
-quota. The copy rotates by date across `CTA_TEXTS`, and each line stays literally true, since
+quota. The copy rotates by date across `CTA_TEXTS_UK`, and each line stays literally true, since
 an algorithmic feed genuinely does not guarantee a second impression.
 
 ## Videos

@@ -18,8 +18,8 @@ export function appendTopics(topics: Topic[]): void {
     .map((t) =>
       [
         `- id: ${t.id}`,
-        `  title: ${quote(t.title)}`,
-        `  title_en: ${quote(t.title_en ?? t.title)}`,
+        `  title_uk: ${quote(t.title_uk)}`,
+        `  title_en: ${quote(t.title_en ?? t.title_uk)}`,
         `  angle: ${quote(t.angle)}`,
         `  era: ${quote(t.era)}`,
         `  style: ${quote(t.style)}`,

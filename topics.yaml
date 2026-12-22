@@ -1,13 +1,13 @@
 # Черга тем. Пайплайн бере перший запис зі status: pending.
 #
-# title    — українською, друкується на першому слайді й іде в шапку українського каналу
+# title_uk — українською, друкується на першому слайді й іде в шапку українського каналу
 # title_en — те саме англійською, для англомовного видання
-# angle  — англійською, кут подачі для сценариста
-# era    — англійською, час і місце; дублюється в кожен промпт картинки, щоб утримати епоху
-# style  — англійською, візуальний суфікс, спільний для всіх слайдів цієї історії
+# angle    — англійською, кут подачі для сценариста
+# era      — англійською, час і місце; дублюється в кожен промпт картинки, щоб утримати епоху
+# style    — англійською, візуальний суфікс, спільний для всіх слайдів цієї історії
 
 - id: yamaguchi
-  title: Цутому Ямагучі
+  title_uk: Цутому Ямагучі
   title_en: "Tsutomu Yamaguchi"
   angle: the man who survived both atomic bombings and lived another 65 years
   era: Japan, August 1945
@@ -15,7 +15,7 @@
   status: done
 
 - id: lake-nyos
-  title: Озеро Ніос
+  title_uk: Озеро Ніос
   title_en: "Lake Nyos"
   angle: the 1986 limnic eruption that suffocated 1746 people in a single night
   era: Cameroon, August 1986
@@ -23,7 +23,7 @@
   status: done
 
 - id: franklin
-  title: Експедиція Франкліна
+  title_uk: Експедиція Франкліна
   title_en: "The Franklin Expedition"
   angle: the disappearance of HMS Erebus and HMS Terror and their 129 men in the Arctic
   era: Canadian Arctic, 1845 to 1848
@@ -33,7 +33,7 @@
 # Опубліковано вручну до появи пайплайна. Запис існує лише для того, щоб автодолив
 # не запропонував цю тему повторно — він бачить усі теми, незалежно від статусу.
 - id: nutty-putty-cave
-  title: 27 годин у пастці печери
+  title_uk: 27 годин у пастці печери
   title_en: "27 Hours Trapped in a Cave"
   angle: a caver wedged head-down in a narrow passage and the rescue that ran out of time
   era: Utah, USA, November 2009
@@ -41,7 +41,7 @@
   status: done
 
 - id: dyatlov
-  title: Перевал Дятлова
+  title_uk: Перевал Дятлова
   title_en: "Dyatlov Pass"
   angle: nine hikers who cut their tent open from the inside and walked into the freezing night
   era: Northern Urals, February 1959
@@ -49,7 +49,7 @@
   status: done
 
 - id: tokaimura
-  title: Аварія в Токаймурі
+  title_uk: Аварія в Токаймурі
   title_en: "The Tokaimura Accident"
   angle: a criticality accident at a nuclear fuel facility and the 83 days that followed
   era: Japan, September 1999
@@ -57,7 +57,7 @@
   status: done
 
 - id: voynich-manuscript
-  title: "Рукопис Войнича"
+  title_uk: "Рукопис Войнича"
   title_en: "The Voynich Manuscript"
   angle: "A mysterious medieval codex filled with unreadable text and strange botanical illustrations that has baffled cryptographers for centuries."
   era: "Prague and Northern Italy, 15th Century"
@@ -65,7 +65,7 @@
   status: done
 
 - id: antikythera-mechanism
-  title: "Кінтітерський механізм"
+  title_uk: "Кінтітерський механізм"
   title_en: "The Antikythera Mechanism"
   angle: "An ancient Greek analogue computer recovered from a shipwreck, used to predict astronomical positions and eclipses centuries ahead of its time."
   era: "Aegean Sea, 1st Century BC"
@@ -73,7 +73,7 @@
   status: done
 
 - id: radium-girls
-  title: "Дівчата з радієм"
+  title_uk: "Дівчата з радієм"
   title_en: "The Radium Girls"
   angle: "Factory workers who painted watch dials with self-luminous paint and fought for labor rights after suffering horrific occupational poisoning."
   era: "New Jersey, USA, 1920s"
@@ -82,7 +82,7 @@
   published: 2026-12-07
 
 - id: great-stink-london
-  title: "Великий сморід у Лондоні"
+  title_uk: "Великий сморід у Лондоні"
   title_en: "The Great Stink"
   angle: "An environmental crisis in Victorian London that forced the rapid engineering and construction of the city's modern sewer system."
   era: "London, England, July 1858"
@@ -91,7 +91,7 @@
   published: 2026-12-08
 
 - id: tuskegee-syphilis-study
-  title: "Експеримент у Таскігі"
+  title_uk: "Експеримент у Таскігі"
   title_en: "The Tuskegee Study"
   angle: "A clinical study on the natural progression of untreated syphilis that became a watershed moment for medical ethics and informed consent."
   era: "Alabama, USA, 1932 to 1972"
@@ -100,7 +100,7 @@
   published: 2026-12-09
 
 - id: broad-street-cholera-pump
-  title: "Епідемія холери на Брод-стріт"
+  title_uk: "Епідемія холери на Брод-стріт"
   title_en: "The Broad Street Pump"
   angle: "How Dr. John Snow traced a deadly cholera outbreak to a single water pump handle, founding modern epidemiology."
   era: "London, England, 1854"
@@ -109,7 +109,7 @@
   published: 2026-12-10
 
 - id: beach-pneumatic-transit
-  title: "Пневматичне метро Альфреда Біча"
+  title_uk: "Пневматичне метро Альфреда Біча"
   title_en: "Beach Pneumatic Transit"
   angle: "An inventor secretly built New York City's first underground subway powered entirely by air pressure."
   era: "New York, USA, 1870"
@@ -118,7 +118,7 @@
   published: 2026-12-11
 
 - id: dutch-tulip-mania
-  title: "Тюльпаноманія в Нідерландах"
+  title_uk: "Тюльпаноманія в Нідерландах"
   title_en: "Tulip Mania"
   angle: "How a single rare tulip bulb became worth more than an Amsterdam townhouse, triggering history's first recorded financial bubble collapse."
   era: "Amsterdam, Netherlands, 1637"
@@ -127,7 +127,7 @@
   published: 2026-12-12
 
 - id: sutton-hoo-discovery
-  title: "Скарби Саттон-Гу"
+  title_uk: "Скарби Саттон-Гу"
   title_en: "The Sutton Hoo Burial"
   angle: "The excavation of an Anglo-Saxon royal burial ship that completely reshaped historians' understanding of early medieval Britain."
   era: "Suffolk, England, 1939"
@@ -136,7 +136,7 @@
   published: 2026-12-13
 
 - id: star-dust-flight-disappearance
-  title: "Таємниця рейсу Star Dust"
+  title_uk: "Таємниця рейсу Star Dust"
   title_en: "The Star Dust Mystery"
   angle: "A British airliner vanished over the Andes after transmitting a cryptic Morse code signal, remaining unsolved until glacial ice revealed the wreckage decades later."
   era: "Andes Mountains, South America, 1947"
@@ -145,7 +145,7 @@
   published: 2026-12-14
 
 - id: transatlantic-telegraph-cable
-  title: "Перший трансатлантичний телеграфний кабель"
+  title_uk: "Перший трансатлантичний телеграфний кабель"
   title_en: "The Transatlantic Cable"
   angle: "How an ambitious merchant spent nine years, millions of dollars, and endured multiple catastrophic oceanic failures to physically link Europe and North America by cable."
   era: "Atlantic Ocean, 1857 to 1866"
@@ -154,7 +154,7 @@
   published: 2026-12-15
 
 - id: dead-sea-scrolls
-  title: "Манускрипти Мертвого моря"
+  title_uk: "Манускрипти Мертвого моря"
   title_en: "The Dead Sea Scrolls"
   angle: "A shepherd boy throwing a stone into a desert cliff cave accidentally discovered the oldest surviving biblical manuscripts in human history."
   era: "Qumran Caves, West Bank, 1946 to 1947"
@@ -163,7 +163,7 @@
   published: 2026-12-16
 
 - id: ignaz-semmelweis
-  title: "Трагедія Ігнаца Земмельвейса"
+  title_uk: "Трагедія Ігнаца Земмельвейса"
   title_en: "Ignaz Semmelweis"
   angle: "A Hungarian doctor discovered that simple handwashing prevented fatal childbed fever, only to be ridiculed and destroyed by the 19th-century medical establishment."
   era: "Vienna, Austria, 1840s to 1860s"
@@ -172,7 +172,7 @@
   published: 2026-12-17
 
 - id: great-emu-war
-  title: "Операція проти ему в Австралії"
+  title_uk: "Операція проти ему в Австралії"
   title_en: "The Great Emu War"
   angle: "The Australian military deployed soldiers armed with machine guns to stop twenty thousand crop-destroying emus, only to be outmaneuvered by the birds."
   era: "Western Australia, November 1932"
@@ -181,7 +181,7 @@
   published: 2026-12-18
 
 - id: hl-hunley
-  title: "Загадка підводного човна H. L. Hunley"
+  title_uk: "Загадка підводного човна H. L. Hunley"
   title_en: "The H. L. Hunley"
   angle: "The world's first successful combat submarine sank its naval target and then vanished instantly into the ocean floor with its entire eight-man crew."
   era: "Charleston, South Carolina, February 1864"
@@ -190,7 +190,7 @@
   published: 2026-12-19
 
 - id: dancing-plague-1518
-  title: "Танцювальна епідемія 1518 року"
+  title_uk: "Танцювальна епідемія 1518 року"
   title_en: "Dancing Plague of 1518"
   angle: "Hundreds of people danced uncontrollably for days until collapse, triggering a medieval medical emergency with no clear biological explanation."
   era: "Strasbourg, Holy Roman Empire, July 1518"
@@ -199,7 +199,7 @@
   published: 2026-12-20
 
 - id: flannan-isles-lighthouse
-  title: "Маяк островів Фланнан"
+  title_uk: "Маяк островів Фланнан"
   title_en: "Flannan Isles Lighthouse"
   angle: "Three lighthouse keepers vanished without a trace from an isolated rock, leaving behind a locked station and undisturbed equipment."
   era: "Flannan Isles, Scotland, December 1900"
@@ -208,7 +208,7 @@
   published: 2026-12-21
 
 - id: lascaux-cave
-  title: "Печера Ласко"
+  title_uk: "Печера Ласко"
   title_en: "Lascaux Cave"
   angle: "Four teenagers searching for a lost dog stumbled into a hidden subterranean gallery filled with thousands of prehistoric cave paintings."
   era: "Dordogne, France, September 1940"
@@ -217,7 +217,7 @@
   published: 2026-12-22
 
 - id: discovery-of-penicillin
-  title: "Відкриття пеніциліну"
+  title_uk: "Відкриття пеніциліну"
   title_en: "Discovery of Penicillin"
   angle: "A contaminated petri dish left near an open window accidentally led to the antibiotic revolution that saved millions of lives."
   era: "London, England, September 1928"
@@ -225,7 +225,7 @@
   status: pending
 
 - id: brunelleschis-dome
-  title: "Купол Брунеллескі"
+  title_uk: "Купол Брунеллескі"
   title_en: "Brunelleschi's Dome"
   angle: "A Renaissance goldsmith solved an impossible engineering riddle to build the world's largest masonry dome without wooden scaffolding."
   era: "Florence, Italy, 1420 to 1436"

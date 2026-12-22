@@ -13,10 +13,10 @@ const SCHEMA = {
       type: "ARRAY",
       items: {
         type: "OBJECT",
-        required: ["id", "title", "title_en", "angle", "era", "style"],
+        required: ["id", "title_uk", "title_en", "angle", "era", "style"],
         properties: {
           id: { type: "STRING" },
-          title: { type: "STRING" },
+          title_uk: { type: "STRING" },
           title_en: { type: "STRING" },
           angle: { type: "STRING" },
           era: { type: "STRING" },
@@ -31,7 +31,7 @@ export async function proposeTopics(existing: Topic[]): Promise<Topic[]> {
   const template = readFileSync(path.join(PROMPTS_DIR, "topics.txt"), "utf8");
   const prompt = template
     .replaceAll("{count}", String(REFILL_COUNT))
-    .replace("{existing}", existing.map((t) => `- ${t.title} (${t.era})`).join("\n"));
+    .replace("{existing}", existing.map((t) => `- ${t.title_uk} (${t.era})`).join("\n"));
 
   const result = await generateJson<{ topics: Omit<Topic, "status">[] }>(
     TEXT_MODELS,
@@ -44,13 +44,13 @@ export async function proposeTopics(existing: Topic[]): Promise<Topic[]> {
   const fresh: Topic[] = [];
 
   for (const candidate of result.topics) {
-    const id = slugify(candidate.id || candidate.title);
+    const id = slugify(candidate.id || candidate.title_uk);
     if (!id || taken.has(id)) continue;
     taken.add(id);
     fresh.push({
       id,
-      title: candidate.title.trim(),
-      title_en: candidate.title_en?.trim() || candidate.title.trim(),
+      title_uk: candidate.title_uk.trim(),
+      title_en: candidate.title_en?.trim() || candidate.title_uk.trim(),
       angle: candidate.angle.trim(),
       era: candidate.era.trim(),
       style: candidate.style.trim(),

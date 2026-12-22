@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 
-import { PROMPTS_DIR, TEXT_MODELS, WORDS_PER_MINUTE, WORDS_PER_MINUTE_EN } from "./config.js";
+import { PROMPTS_DIR, TEXT_MODELS, WORDS_PER_MINUTE_UK, WORDS_PER_MINUTE_EN } from "./config.js";
 import { generateJson } from "./gemini.js";
 import type { Narration, Script, Topic } from "./types.js";
 
@@ -52,9 +52,9 @@ export async function writeNarration(
   script: Script,
   seconds: number,
 ): Promise<Narration> {
-  const totalWords = Math.round((seconds / 60) * WORDS_PER_MINUTE);
-  const prompt = fill(readFileSync(path.join(PROMPTS_DIR, "narration.txt"), "utf8"), {
-    title: topic.title,
+  const totalWords = Math.round((seconds / 60) * WORDS_PER_MINUTE_UK);
+  const prompt = fill(readFileSync(path.join(PROMPTS_DIR, "narration-uk.txt"), "utf8"), {
+    title: topic.title_uk,
     era: topic.era,
     source: script.slides.map((s) => `${s.n}. ${s.text}`).join("\n"),
     wordsPerBeat: String(Math.round(totalWords / script.slides.length)),
@@ -79,7 +79,7 @@ export async function adaptNarration(
 ): Promise<Narration> {
   const totalWords = Math.round((seconds / 60) * WORDS_PER_MINUTE_EN);
   const prompt = fill(readFileSync(path.join(PROMPTS_DIR, "narration-en.txt"), "utf8"), {
-    title: topic.title_en ?? topic.title,
+    title: topic.title_en ?? topic.title_uk,
     era: topic.era,
     source: source.beats.map((b) => `${b.n}. ${b.text.replace(/\*/g, "")}`).join("\n"),
     wordsPerBeat: String(Math.round(totalWords / source.beats.length)),

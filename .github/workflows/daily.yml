@@ -51,7 +51,7 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
-          TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
+          TG_CHAT_ID_UK: ${{ secrets.TG_CHAT_ID_UK }}
           TG_CHAT_ID_EN: ${{ secrets.TG_CHAT_ID_EN }}
           CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
           CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
@@ -78,10 +78,10 @@ jobs:
         if: failure() && github.event.schedule != '3 4 * * *' && github.event.schedule != '3 5 * * *'
         env:
           TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
-          TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
+          TG_CHAT_ID_UK: ${{ secrets.TG_CHAT_ID_UK }}
         run: |
           curl -sS -X POST "https://api.telegram.org/bot${TG_BOT_TOKEN}/sendMessage" \
-            -d "chat_id=${TG_CHAT_ID}" \
+            -d "chat_id=${TG_CHAT_ID_UK}" \
             -d "text=❌ Пайплайн впав: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
 
       - name: Upload build artifacts

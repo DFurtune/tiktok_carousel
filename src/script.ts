@@ -49,9 +49,9 @@ function fill(template: string, values: Record<string, string>): string {
 }
 
 export async function writeScript(topic: Topic): Promise<Script> {
-  const template = readFileSync(path.join(PROMPTS_DIR, "script.txt"), "utf8");
+  const template = readFileSync(path.join(PROMPTS_DIR, "script-uk.txt"), "utf8");
   const prompt = fill(template, {
-    title: topic.title,
+    title: topic.title_uk,
     angle: topic.angle,
     era: topic.era,
     minSlides: String(MIN_SLIDES),
@@ -65,7 +65,7 @@ export async function writeScript(topic: Topic): Promise<Script> {
 export async function adaptScript(topic: Topic, source: Script): Promise<Script> {
   const template = readFileSync(path.join(PROMPTS_DIR, "script-en.txt"), "utf8");
   const prompt = fill(template, {
-    title: topic.title_en ?? topic.title,
+    title: topic.title_en ?? topic.title_uk,
     era: topic.era,
     source: [
       ...source.slides.map((s) => `${s.n}. ${s.text}`),
