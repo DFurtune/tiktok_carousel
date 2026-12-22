@@ -1,4 +1,4 @@
-name: daily carousel
+name: daily post
 
 on:
   schedule:
@@ -16,9 +16,15 @@ on:
         description: "Topic id to force (leave empty for the next pending one)"
         required: false
         type: string
+      format:
+        description: "Override the format (the date decides it otherwise)"
+        required: false
+        type: choice
+        default: ""
+        options: ["", "carousel", "video"]
 
 concurrency:
-  group: daily-carousel
+  group: daily-post
   cancel-in-progress: false
 
 jobs:
@@ -37,6 +43,10 @@ jobs:
 
       - run: npm ci
 
+      # Not on the runner image, and video days cannot render without it.
+      - name: Install ffmpeg
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg
+
       - name: Generate and publish
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -45,7 +55,10 @@ jobs:
           TG_CHAT_ID_EN: ${{ secrets.TG_CHAT_ID_EN }}
           CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
           CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
-        run: npm run generate -- ${{ inputs.topic && format('--topic={0}', inputs.topic) || '' }}
+        run: >-
+          npm run generate --
+          ${{ inputs.topic && format('--topic={0}', inputs.topic) || '' }}
+          ${{ inputs.format && format('--format={0}', inputs.format) || '' }}
 
       - name: Commit topic queue changes
         if: success()
@@ -75,7 +88,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: carousel-${{ github.run_id }}
+          name: post-${{ github.run_id }}
           path: build/
           retention-days: 14
           if-no-files-found: ignore

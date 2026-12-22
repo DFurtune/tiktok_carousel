@@ -47,6 +47,28 @@ export const EDITIONS = [
 
 export type Edition = (typeof EDITIONS)[number];
 
+// Video. 9:16 rather than the carousel's 3:4 — a TikTok video fills the screen, so there is
+// no letterbox for the app's own chrome to fall into and the text has to sit above it.
+export const VIDEO_WIDTH = 1080;
+export const VIDEO_HEIGHT = 1920;
+export const VIDEO_FPS = 30;
+export const TTS_MODEL = process.env.TTS_MODEL ?? "gemini-3.8-flash-tts";
+export const TTS_VOICE = process.env.TTS_VOICE ?? "Charon";
+/**
+ * Measured, not guessed: the same paragraph read by this voice with no style directive lands
+ * at this rate. It turns a target duration into a word budget for the narration prompt.
+ */
+export const WORDS_PER_MINUTE = 135;
+/** Measured the same way, on the English voice-over of the same story. */
+export const WORDS_PER_MINUTE_EN = 147;
+export const TARGET_SECONDS = 60;
+/** Ken Burns depth. Past ~1.15 the softness of an upscaled still starts to show. */
+export const ZOOM_DEPTH = 0.1;
+export const SUBTITLE_SIZE = 84;
+/** Distance from the bottom edge: TikTok's caption and buttons cover anything lower. */
+export const SUBTITLE_MARGIN = 420;
+export const SUBTITLE_MAX_CHARS = 30;
+
 export const REFILL_THRESHOLD = 3;
 export const REFILL_COUNT = 5;
 

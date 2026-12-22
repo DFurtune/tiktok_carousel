@@ -74,20 +74,42 @@ function splitMessage(text: string): string[] {
   return chunks;
 }
 
-export async function sendSlides(files: string[], chatId: string): Promise<void> {
+const MIME: Record<string, string> = { ".png": "image/png", ".mp4": "video/mp4" };
+
+/**
+ * Posts go as documents, never as photos or videos: Telegram re-encodes both of those, and
+ * what arrives here is the master that gets uploaded to TikTok by hand.
+ */
+export async function sendFiles(files: string[], chatId: string): Promise<void> {
   for (let start = 0; start < files.length; start += 10) {
     const chunk = files.slice(start, start + 10);
     const loaded = await Promise.all(
-      chunk.map(async (file) => ({ name: path.basename(file), bytes: await readFile(file) })),
+      chunk.map(async (file) => ({
+        name: path.basename(file),
+        type: MIME[path.extname(file)] ?? "application/octet-stream",
+        bytes: await readFile(file),
+      })),
     );
-    const media = loaded.map((_, i) => ({ type: "document", media: `attach://file${i}` }));
 
+    // A media group has to hold at least two items, and a video post is exactly one.
+    const only = loaded.length === 1 ? loaded[0] : undefined;
+    if (only) {
+      await call("sendDocument", () => {
+        const form = new FormData();
+        form.append("chat_id", chatId);
+        form.append("document", new Blob([only.bytes], { type: only.type }), only.name);
+        return form;
+      });
+      continue;
+    }
+
+    const media = loaded.map((_, i) => ({ type: "document", media: `attach://file${i}` }));
     await call("sendMediaGroup", () => {
       const form = new FormData();
       form.append("chat_id", chatId);
       form.append("media", JSON.stringify(media));
-      for (const [i, { name, bytes }] of loaded.entries()) {
-        form.append(`file${i}`, new Blob([bytes], { type: "image/png" }), name);
+      for (const [i, { name, type, bytes }] of loaded.entries()) {
+        form.append(`file${i}`, new Blob([bytes], { type }), name);
       }
       return form;
     });
@@ -97,10 +119,10 @@ export async function sendSlides(files: string[], chatId: string): Promise<void>
 export async function publish(
   title: string,
   caption: string,
-  slides: string[],
+  files: string[],
   chatId: string,
 ): Promise<void> {
   await sendMessage(title, chatId);
-  await sendSlides(slides, chatId);
+  await sendFiles(files, chatId);
   await sendMessage(caption, chatId);
 }

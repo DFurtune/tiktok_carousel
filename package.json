@@ -10,6 +10,8 @@
     "generate": "tsx --env-file-if-exists=.env src/main.ts",
     "preview": "tsx src/preview.ts",
     "slide1": "tsx src/slide1.ts",
+    "tts-sample": "tsx --env-file-if-exists=.env src/tts-sample.ts",
+    "video-test": "tsx --env-file-if-exists=.env src/video-test.ts",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
