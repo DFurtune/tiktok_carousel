@@ -222,7 +222,8 @@
   angle: "A contaminated petri dish left near an open window accidentally led to the antibiotic revolution that saved millions of lives."
   era: "London, England, September 1928"
   style: "1920s laboratory interior, cool ambient daylight through glass windows, sharp detail on glass petri dishes, dark wood desks, polished brass scientific instruments"
-  status: pending
+  status: done
+  published: 2026-12-23
 
 - id: brunelleschis-dome
   title_uk: "Купол Брунеллескі"
@@ -230,4 +231,44 @@
   angle: "A Renaissance goldsmith solved an impossible engineering riddle to build the world's largest masonry dome without wooden scaffolding."
   era: "Florence, Italy, 1420 to 1436"
   style: "15th-century Florence architectural construction site, golden hour sunlight, crisp detailed terracotta tiles, weathered stone masonry, wooden timber beams, sharp photorealistic clarity"
+  status: pending
+
+- id: derinkuyu
+  title_uk: "Підземне місто Дерінкую"
+  title_en: "Derinkuyu Underground City"
+  angle: "A homeowner renovating his basement knocks down a wall and stumbles into an ancient subterranean metropolis capable of sheltering twenty thousand people."
+  era: "Cappadocia, Turkey, 1963"
+  style: "Sharp 1960s medium-format documentary photography, deep earth tones, rough carved tuff stone walls, round stone blast doors, cool shadowy corridors illuminated by focused warm tungsten work lamps, crisp textural detail and clean contrast."
+  status: pending
+
+- id: raising-of-chicago
+  title_uk: "Підйом Чикаго"
+  title_en: "Raising of Chicago"
+  angle: "To escape deadly waterborne diseases, engineers physically jacked up entire multi-story city blocks while businesses continued operating inside."
+  era: "Chicago, USA, 1850s to 1860s"
+  style: "Sharp 1850s albumen print aesthetic, crisp architectural details, damp timber cribbing and threaded iron jackscrews, brick facades suspended above muddy streets, bright daylight with clear separation between stone foundations and wooden footings."
+  status: pending
+
+- id: the-pig-war
+  title_uk: "Свиняча війна"
+  title_en: "The Pig War"
+  angle: "A stray farm animal eating potatoes on a border island almost triggered a full-scale war between the British Empire and the United States."
+  era: "San Juan Island, North America, June to October 1859"
+  style: "Sharp mid-nineteenth-century outdoor wet-plate look, crisp coastal island light, weathered wooden fortifications, military earthworks and tent encampments, muted greens of Pacific Northwest conifers, textured wool uniforms, clear open skies."
+  status: pending
+
+- id: the-demon-core
+  title_uk: "Демонічне ядро"
+  title_en: "The Demon Core"
+  angle: "A sixty-two-hundred-gram plutonium sphere claimed the lives of two top physicists in near-identical lab accidents months apart."
+  era: "Los Alamos, New Mexico, August 1945 to May 1946"
+  style: "Sharp mid-century laboratory photography, sterile concrete basement, industrial steel tables, gleaming beryllium hemispheres, blue ionization glow reflected on polished metallic surfaces, cold overhead fluorescent illumination with crisp edges."
+  status: pending
+
+- id: kon-tiki-expedition
+  title_uk: "Експедиція Кон-Тікі"
+  title_en: "The Kon-Tiki Expedition"
+  angle: "Six men built an authentic balsa-wood raft using pre-Columbian technology and sailed four thousand miles across the open Pacific to prove an archaeological theory."
+  era: "Pacific Ocean, April to August 1947"
+  style: "Sharp 1940s Kodachrome expedition photography, intense equatorial sunlight, weathered balsa logs lashed with hemp rope, deep Pacific ultramarine water, salt spray on sun-bleached canvas sail, crisp high-contrast detailing."
   status: pending
