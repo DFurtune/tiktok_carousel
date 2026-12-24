@@ -231,7 +231,8 @@
   angle: "A Renaissance goldsmith solved an impossible engineering riddle to build the world's largest masonry dome without wooden scaffolding."
   era: "Florence, Italy, 1420 to 1436"
   style: "15th-century Florence architectural construction site, golden hour sunlight, crisp detailed terracotta tiles, weathered stone masonry, wooden timber beams, sharp photorealistic clarity"
-  status: pending
+  status: done
+  published: 2026-12-24
 
 - id: derinkuyu
   title_uk: "Підземне місто Дерінкую"
