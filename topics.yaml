@@ -240,7 +240,8 @@
   angle: "A homeowner renovating his basement knocks down a wall and stumbles into an ancient subterranean metropolis capable of sheltering twenty thousand people."
   era: "Cappadocia, Turkey, 1963"
   style: "Sharp 1960s medium-format documentary photography, deep earth tones, rough carved tuff stone walls, round stone blast doors, cool shadowy corridors illuminated by focused warm tungsten work lamps, crisp textural detail and clean contrast."
-  status: pending
+  status: done
+  published: 2026-12-25
 
 - id: raising-of-chicago
   title_uk: "Підйом Чикаго"
