@@ -249,7 +249,8 @@
   angle: "To escape deadly waterborne diseases, engineers physically jacked up entire multi-story city blocks while businesses continued operating inside."
   era: "Chicago, USA, 1850s to 1860s"
   style: "Sharp 1850s albumen print aesthetic, crisp architectural details, damp timber cribbing and threaded iron jackscrews, brick facades suspended above muddy streets, bright daylight with clear separation between stone foundations and wooden footings."
-  status: pending
+  status: done
+  published: 2026-12-26
 
 - id: the-pig-war
   title_uk: "Свиняча війна"
