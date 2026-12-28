@@ -267,7 +267,8 @@
   angle: "A sixty-two-hundred-gram plutonium sphere claimed the lives of two top physicists in near-identical lab accidents months apart."
   era: "Los Alamos, New Mexico, August 1945 to May 1946"
   style: "Sharp mid-century laboratory photography, sterile concrete basement, industrial steel tables, gleaming beryllium hemispheres, blue ionization glow reflected on polished metallic surfaces, cold overhead fluorescent illumination with crisp edges."
-  status: pending
+  status: done
+  published: 2026-12-28
 
 - id: kon-tiki-expedition
   title_uk: "Експедиція Кон-Тікі"
@@ -275,4 +276,44 @@
   angle: "Six men built an authentic balsa-wood raft using pre-Columbian technology and sailed four thousand miles across the open Pacific to prove an archaeological theory."
   era: "Pacific Ocean, April to August 1947"
   style: "Sharp 1940s Kodachrome expedition photography, intense equatorial sunlight, weathered balsa logs lashed with hemp rope, deep Pacific ultramarine water, salt spray on sun-bleached canvas sail, crisp high-contrast detailing."
+  status: pending
+
+- id: thames-tunnel
+  title_uk: "Тунель під Темзою"
+  title_en: "Thames Tunnel"
+  angle: "Marc Isambard Brunel invented the tunneling shield to build the world's first underwater tunnel beneath a navigable river despite catastrophic floods and near-fatal setbacks."
+  era: "London, England, 1825 to 1843"
+  style: "Historical architectural photography, dim gaslight illumination, damp brick vaulting, dark murky river mud textures, rich copper and rust color palette, sharp detail."
+  status: pending
+
+- id: thonis-heracleion
+  title_uk: "Затонуле місто Геракліон"
+  title_en: "Thonis-Heracleion"
+  angle: "A legendary ancient Egyptian port city lost beneath the Mediterranean Sea for over a millennium was rediscovered fully submerged with massive granite statues and temple artifacts."
+  era: "Abu Qir Bay, Egypt, 2000"
+  style: "Underwater documentary photography, clear emerald-blue water lighting, silt-covered granite and bronze textures, deep ocean shadows, crisp photorealistic focus."
+  status: pending
+
+- id: guano-islands-act
+  title_uk: "Закон про острови Гуано"
+  title_en: "Guano Islands Act"
+  angle: "A desperate agricultural demand for fertilizer led the United States Congress to pass an unprecedented law empowering citizens to claim uninhabited islands anywhere in the world."
+  era: "United States and Pacific Ocean, 1856"
+  style: "Mid-nineteenth century expeditionary photography, harsh equatorial sunlight, white coral rock and weathered guano deposits, bright oceanic blue and stark white palette, high contrast."
+  status: pending
+
+- id: james-lind-scurvy-trial
+  title_uk: "Експеримент Джеймса Лінда"
+  title_en: "James Lind's Scurvy Trial"
+  angle: "On board a Royal Navy warship, surgeon James Lind conducted one of the first controlled clinical trials in history to prove citrus fruits cured the fatal disease of scurvy."
+  era: "HMS Salisbury, May 1747"
+  style: "Eighteenth-century maritime photography, weathered timber decks, dark sea-cabin interior lighting, muted salt-encrusted textures, natural daylight, crisp fine details."
+  status: pending
+
+- id: lady-be-good
+  title_uk: "Літак Lady Be Good"
+  title_en: "Lady Be Good"
+  angle: "A World War II B-24 bomber disappeared returning from a mission, remaining an unsolved mystery until oil surveyors found it remarkably preserved deep in the Libyan desert 15 years later."
+  era: "Libyan Desert, 1943 to 1958"
+  style: "Mid-twentieth century desert survey photography, scorching sun contrast, sun-bleached aluminum and oxidized desert sand textures, golden amber tones, clean hyper-detailed resolution."
   status: pending
