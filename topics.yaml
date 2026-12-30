@@ -285,7 +285,8 @@
   angle: "Marc Isambard Brunel invented the tunneling shield to build the world's first underwater tunnel beneath a navigable river despite catastrophic floods and near-fatal setbacks."
   era: "London, England, 1825 to 1843"
   style: "Historical architectural photography, dim gaslight illumination, damp brick vaulting, dark murky river mud textures, rich copper and rust color palette, sharp detail."
-  status: pending
+  status: done
+  published: 2026-12-30
 
 - id: thonis-heracleion
   title_uk: "Затонуле місто Геракліон"
