@@ -312,7 +312,8 @@
   angle: "On board a Royal Navy warship, surgeon James Lind conducted one of the first controlled clinical trials in history to prove citrus fruits cured the fatal disease of scurvy."
   era: "HMS Salisbury, May 1747"
   style: "Eighteenth-century maritime photography, weathered timber decks, dark sea-cabin interior lighting, muted salt-encrusted textures, natural daylight, crisp fine details."
-  status: pending
+  status: done
+  published: 2027-01-02
 
 - id: lady-be-good
   title_uk: "Літак Lady Be Good"
@@ -320,4 +321,44 @@
   angle: "A World War II B-24 bomber disappeared returning from a mission, remaining an unsolved mystery until oil surveyors found it remarkably preserved deep in the Libyan desert 15 years later."
   era: "Libyan Desert, 1943 to 1958"
   style: "Mid-twentieth century desert survey photography, scorching sun contrast, sun-bleached aluminum and oxidized desert sand textures, golden amber tones, clean hyper-detailed resolution."
+  status: pending
+
+- id: ss-great-eastern
+  title_uk: "Пароплав «Грейт Естерн»"
+  title_en: "SS Great Eastern"
+  angle: "The mega-ship built decades ahead of its time that suffered endless misfortune before finding purpose laying transatlantic cables."
+  era: "England and Atlantic Ocean, 1858 to 1889"
+  style: "19th-century maritime realism, dark iron hulls, sepia-toned coastal light, high contrast wet timber textures, sharp architectural detail."
+  status: pending
+
+- id: archimedes-palimpsest
+  title_uk: "Палімпсест Архімеда"
+  title_en: "Archimedes Palimpsest"
+  angle: "A medieval prayer book hidden over erased ancient Greek mathematical treatises was revealed using multi-spectral imaging."
+  era: "Constantinople and Baltimore, 1200s to 1998"
+  style: "Warm parchment tones, raking directional illumination, macro details of scraped vellum and faded ink, crisp lab lighting."
+  status: pending
+
+- id: discovery-of-insulin
+  title_uk: "Відкриття інсуліну"
+  title_en: "Discovery of Insulin"
+  angle: "A small team of researchers isolated a pancreatic hormone in a modest lab to turn a fatal diagnosis into a manageable condition."
+  era: "Toronto, Canada, 1921 to 1922"
+  style: "1920s medical lab interior, cool shadow contrast with warm tungstens, clear glass apparatus, sharp lens focus on vintage laboratory tools."
+  status: pending
+
+- id: boston-molasses-flood
+  title_uk: "Бостонська мелясова трагедія"
+  title_en: "Great Molasses Flood"
+  angle: "A catastrophic storage tank rupture sent a two-story wave of dense industrial syrup sweeping through urban streets at 35 mph."
+  era: "Boston, Massachusetts, January 1919"
+  style: "Early 20th-century street documentary style, muted brown palette, damp brick and shattered wood textures, crisp winter daylight."
+  status: pending
+
+- id: endurance-expedition
+  title_uk: "Експедиція на «Ендюранс»"
+  title_en: "Endurance Expedition"
+  angle: "After their ship was trapped and crushed in pack ice, a Antarctic crew survived 497 days stranded on sea ice without losing a single life."
+  era: "Antarctica, 1915 to 1916"
+  style: "Polar landscape realism, brilliant ice textures, cold steel blue shadows, high-contrast sunlight on frosted wood and canvas."
   status: pending
